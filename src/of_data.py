@@ -2,6 +2,7 @@
 # маски лиц, квадратные кропы и рисование кадров с рамками.
 # Модуль импортируется и из ноутбука, и из фоновых скриптов (of_scan.py, of_attributes.py).
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,8 @@ ANNOT = DATA / "annotations"
 RESULTS = ROOT / "results"
 CACHE = RESULTS / "cache"
 
-SPLITS = ["Train", "Val", "Test-Dev"]
+# Переменная окружения OF_SPLITS нужна только для отладочного прогона на части сплитов
+SPLITS = os.environ.get("OF_SPLITS", "Train,Val,Test-Dev").split(",")
 LABEL_NAME = {0: "real", 1: "fake"}
 
 # Цвета. На фотографиях рамки чисто зелёные и красные (просьба пользователя),
@@ -96,7 +98,7 @@ def square_box(x, y, w, h, scale=1.3):
     """Квадрат вокруг лица: центр рамки, сторона = scale * max(w, h).
     Так режут лица в FaceForensics++ и DeepfakeBench (scale = 1.3)."""
     cx, cy = x + w / 2, y + h / 2
-    side = scale * max(w, h)
+    side = scale * np.maximum(w, h)  # np.maximum работает и для чисел, и для массивов
     return cx - side / 2, cy - side / 2, side
 
 
