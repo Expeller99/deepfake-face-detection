@@ -16,7 +16,8 @@ CSS = """
 @page { size: A4; margin: 12mm 10mm; }
 body { font-size: 11.5pt; line-height: 1.45; }
 .jp-Notebook, .jp-Cell, main { padding: 0 !important; margin: 0 !important; }
-img { max-width: 100% !important; height: auto !important; break-inside: avoid; }
+img { max-width: 100% !important; max-height: 90mm !important; width: auto !important; height: auto !important;
+      object-fit: contain; break-inside: avoid; display: block; margin: 2px auto; }
 table { font-size: 7.5pt !important; max-width: 100%; word-break: break-word; }
 .jp-RenderedHTMLCommon td, .jp-RenderedHTMLCommon th { padding: 2px 4px !important; }
 .jp-OutputArea-output, .jp-OutputArea-output pre { overflow: visible !important; white-space: pre-wrap !important; font-size: 8pt; }
@@ -24,8 +25,10 @@ table { font-size: 7.5pt !important; max-width: 100%; word-break: break-word; }
 .jp-RenderedMarkdown td:first-child, .jp-RenderedMarkdown th:first-child { min-width: 30mm; word-break: normal; hyphens: none; }
 blockquote { border-left: 4px solid #eb6834; background: #fff5ee; padding: 4px 10px; margin: 8px 0; }
 .code-stub { border-left: 4px solid #9aa0a6; background: #f1f3f4; color: #5f6368; font-style: italic;
-             padding: 3px 10px; margin: 6px 0; font-size: 9.5pt; }
-h1 { break-before: page; } h1:first-of-type { break-before: avoid; }
+             padding: 1px 8px; margin: 3px 0; font-size: 8pt; }
+.jp-Cell { margin: 0 !important; padding: 2px 0 !important; }
+.jp-OutputArea-child { margin: 0 !important; }
+h1 { margin-top: 14px; } h2 { margin-top: 10px; }
 h2, h3 { break-after: avoid; }
 </style>
 """
