@@ -50,7 +50,7 @@ df["pose_bin"] = pd.cut(df["abs_yaw"], [0, 15, 45, 90.01], labels=["анфас <
 df["pose_bin"] = df["pose_bin"].cat.add_categories("не измерено").fillna("не измерено")
 df["y_fake"] = (df["label"] == "fake").astype(int)
 print(f"Таблица лиц: {df.shape[0]:,} строк (лиц) x {df.shape[1]} столбцов")
-display(Markdown("**Первые 5 строк таблицы лиц** (строка = одно лицо; что значит каждый столбец, см. словарь в начале ноутбука)"))
+display(Markdown("**Первые 5 строк таблицы лиц** (строка = одно лицо; что значит каждый столбец, см. обозначения признаков в начале ноутбука)"))
 display(df[["split", "label", "face_side_px", "bbox_frac", "frame_type", "yaw", "pitch", "face_L_mean", "lr_asym", "ita", "sharp_lap", "hf_ratio"]].head())
 """)
 
