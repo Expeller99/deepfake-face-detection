@@ -45,16 +45,20 @@ def export(nb, name):
     print(pdf, round(pdf.stat().st_size / 1e6, 1), "MB")
 
 # 1) Ноутбук: перед каждой ячейкой кода пометка, служебные потоки stderr убираем
-nb = nbformat.read(ROOT / "notebooks" / "EDA_part1.ipynb", 4)
-cells = []
-for c in nb.cells:
-    if c.cell_type == "code":
-        cells.append(nbformat.v4.new_markdown_cell(STUB))
-        c = copy.deepcopy(c)
-        c.outputs = [o for o in c.outputs if not (o.output_type == "stream" and o.get("name") == "stderr")]
-    cells.append(c)
-nb.cells = cells
-export(nb, "EDA_part1")
+for nb_name in ["EDA"]:
+    nb_path = ROOT / "notebooks" / f"{nb_name}.ipynb"
+    if not nb_path.exists():
+        continue
+    nb = nbformat.read(nb_path, 4)
+    cells = []
+    for c in nb.cells:
+        if c.cell_type == "code":
+            cells.append(nbformat.v4.new_markdown_cell(STUB))
+            c = copy.deepcopy(c)
+            c.outputs = [o for o in c.outputs if not (o.output_type == "stream" and o.get("name") == "stderr")]
+        cells.append(c)
+    nb.cells = cells
+    export(nb, nb_name)
 
 # 2) Markdown-файлы (личные пояснения, схема анализа): каждый в одну ячейку
 for md_name in ["ПОЯСНЕНИЯ", "СХЕМА_АНАЛИЗА"]:

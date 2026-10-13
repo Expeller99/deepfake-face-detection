@@ -13,3 +13,6 @@ results/**/*.npy
 .DS_Store
 results/cache/
 .Rhistory
+models/torch/
+# Оценки моделей по лицам (12 МБ, пересчитываются src/of_baseline.py)
+results/baseline/scores_*.parquet

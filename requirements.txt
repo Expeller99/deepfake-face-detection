@@ -1,6 +1,6 @@
 # Окружение EDA OpenForensics (Python 3.13). Установка:
 #   python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
-# Для части 2 (бейзлайн-нейросеть) дополнительно понадобятся torch, torchvision, timm.
+# Часть 2 (бейзлайн ResNet-18): torch и torchvision; веса ResNet-18 скачиваются в models/torch при первом запуске.
 numpy==2.5.4
 pandas==3.0.6
 scipy==1.18.1
@@ -18,3 +18,5 @@ jupyterlab==4.6.4
 ipykernel==7.4.0
 nbconvert==7.17.1
 nbformat==5.11.1
+torch==2.14.1
+torchvision==0.29.1
