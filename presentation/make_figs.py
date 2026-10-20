@@ -121,3 +121,58 @@ axes[0].set_ylabel("поймано подделок из 100", fontsize=12)
 fig.legend(handles=[Patch(color=c, label=n) for _, n, c in SETS], frameon=False, fontsize=12, ncols=2, loc="upper right")
 plt.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(OUT / "bins_chart.jpg", facecolor="white"); plt.close(fig)
 print("bins готово")
+
+# 5. Состав частей датасета: сколько лиц и какая доля настоящих
+from sklearn.metrics import roc_auc_score  # noqa: E402
+parts = ["Train", "Val", "Test-Dev"]
+cnt = df.groupby(["split", "label"]).size().unstack().loc[parts]
+fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=190)
+for i, p in enumerate(parts):
+    r, f = cnt.loc[p, "real"], cnt.loc[p, "fake"]
+    tot = r + f
+    ax.barh(i, r / tot * 100, color=REAL, height=0.72)
+    ax.barh(i, f / tot * 100, left=r / tot * 100, color=FAKE, height=0.72)
+    ax.text(2, i, f"real\n{r / tot:.0%}", va="center", ha="left", color="white", fontsize=15, fontweight="bold", linespacing=1.1)
+    ax.text(98, i, f"fake\n{f / tot:.0%}", va="center", ha="right", color="white", fontsize=15, fontweight="bold", linespacing=1.1)
+    ax.text(-2, i, f"{p}\n{tot:,} лиц".replace(",", " "), va="center", ha="right", fontsize=14)
+ax.set_xlim(0, 100); ax.set_ylim(-0.6, 2.6); ax.invert_yaxis(); ax.axis("off")
+plt.subplots_adjust(left=0.27, right=0.99, top=0.98, bottom=0.02)
+fig.savefig(OUT / "split_chart.jpg", facecolor="white"); plt.close(fig)
+
+# 6. Какие признаки сами по себе подсказывают метку: симметричный AUC по частям датасета (крупно)
+RU = {"n_faces_in_frame": "число лиц на фото", "noise_est": "зернистость (шум)", "hf_ratio": "мелкая рябь (высокие частоты)",
+      "sharp_lap": "чёткость", "abs_yaw": "поворот головы влево-вправо", "face_side_px": "размер лица", "bbox_frac": "доля кадра под лицом",
+      "face_L_std": "разброс светлоты лица", "face_L_mean": "светлота лица", "cy": "положение по вертикали", "pitch": "наклон вверх-вниз",
+      "bg_L_mean": "светлота фона", "lr_asym": "боковой свет", "roll": "наклон к плечу", "ita": "светлота кожи (ITA)",
+      "cx": "положение по горизонтали", "mask_frac_of_bbox": "доля маски в рамке"}
+auc = pd.DataFrame({p: {c: (lambda a: max(a, 1 - a))(roc_auc_score(g.dropna(subset=[c])["y_fake"], g.dropna(subset=[c])[c]))
+                        for c in RU} for p, g in df.groupby("split")})[parts].sort_values("Train", ascending=False)
+fig, ax = plt.subplots(figsize=(10.5, 7.2), dpi=170)
+im = ax.imshow(auc.values, cmap="Oranges", vmin=0.5, vmax=0.8, aspect="auto")
+ax.set_xticks(range(3), parts, fontsize=14); ax.xaxis.tick_top()
+ax.set_yticks(range(len(auc)), [RU[c] for c in auc.index], fontsize=13)
+for (i, j), v in np.ndenumerate(auc.values):
+    ax.text(j, i, f"{v:.2f}".replace(".", ","), ha="center", va="center", fontsize=13, color="white" if v > 0.66 else INK, fontweight="bold")
+for sp in ax.spines.values():
+    sp.set_visible(False)
+ax.tick_params(length=0)
+plt.tight_layout(); fig.savefig(OUT / "radar_big.jpg", facecolor="white"); plt.close(fig)
+print(auc.round(2).head(4))
+
+# 7. Связи признаков (корреляция Спирмена, Train), крупно
+FEAT = {"face_side_px": "размер лица", "n_faces_in_frame": "лиц на фото", "cy": "положение по вертикали", "abs_yaw": "поворот",
+        "face_L_mean": "светлота лица", "lr_asym": "боковой свет", "ita": "светлота кожи ITA",
+        "sharp_lap": "чёткость", "noise_est": "зернистость", "hf_ratio": "мелкая рябь"}
+corr = df[df["split"] == "Train"][list(FEAT)].corr(method="spearman")
+fig, ax = plt.subplots(figsize=(8.6, 7.2), dpi=170)
+im = ax.imshow(corr.values, cmap="RdBu_r", vmin=-1, vmax=1)
+names = list(FEAT.values())
+ax.set_xticks(range(len(names)), names, rotation=40, ha="right", fontsize=12); ax.set_yticks(range(len(names)), names, fontsize=12)
+for (i, j), v in np.ndenumerate(corr.values):
+    ax.text(j, i, f"{v:.2f}".replace(".", ",").replace("-", "−"), ha="center", va="center", fontsize=10.5,
+            color="white" if abs(v) > 0.6 else INK, fontweight="bold" if abs(v) > 0.45 and i != j else "normal")
+for sp in ax.spines.values():
+    sp.set_visible(False)
+ax.tick_params(length=0)
+plt.tight_layout(); fig.savefig(OUT / "corr_big.jpg", facecolor="white"); plt.close(fig)
+print("corr готово")

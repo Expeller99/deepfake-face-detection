@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>EDA OpenForensics</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1f2430; --muted: #6b7280; --faint: #eef0f3; --line: #dfe2e7;
+    --real: #1baf7a; --fake: #eb6834; --accent: #2a78d6; --bg: #ffffff;
+    --real-bg: #e7f6f0; --fake-bg: #fdeee6; --accent-bg: #e8f1fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 56px 64px 48px;
+    page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; }
+  h2 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-bottom: 26px; }
+  p, li { font-size: 21px; line-height: 1.42; }
+  .muted { color: var(--muted); }
+  .footer { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--muted); }
+  .bar { position: absolute; left: 0; top: 0; width: 8px; height: 100%; background: linear-gradient(var(--real), var(--accent) 50%, var(--fake)); }
+  .row { display: flex; gap: 36px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+  .fig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .cap { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  ul.points { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  ul.points li { padding-left: 30px; position: relative; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+  ul.points li.ok::before { background: var(--real); }
+  ul.points li.warn::before { background: var(--fake); }
+  b { font-weight: 700; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+  .tag.real { background: var(--real-bg); color: #0d7a52; } .tag.fake { background: var(--fake-bg); color: #b0461c; }
+  .stats { display: grid; gap: 18px; }
+  .stat { background: var(--faint); border-radius: 14px; padding: 20px 22px; }
+  .stat .num { font-size: 46px; font-weight: 750; letter-spacing: -.02em; line-height: 1; }
+  .stat .lbl { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
+  .callout { border-radius: 14px; padding: 18px 22px; font-size: 20px; line-height: 1.4; }
+  .callout.fake { background: var(--fake-bg); } .callout.real { background: var(--real-bg); } .callout.accent { background: var(--accent-bg); }
+  .big { font-size: 64px; font-weight: 780; letter-spacing: -.02em; line-height: 1; }
+  .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 6px; }
+  .step { border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--line); }
+  .step.best { border-color: var(--accent); background: var(--accent-bg); }
+  .step .name { font-size: 22px; font-weight: 700; }
+  .step .desc { font-size: 16px; color: var(--muted); line-height: 1.35; min-height: 44px; }
+  .step .auc { font-size: 17px; color: var(--muted); }
+  .step .auc b { font-size: 40px; color: var(--ink); letter-spacing: -.02em; }
+  .meter { height: 14px; border-radius: 7px; background: #e3e6eb; overflow: hidden; }
+  .meter > div { height: 100%; border-radius: 7px; background: var(--accent); }
+  .step .catch { font-size: 18px; }
+  .step .catch b { font-size: 26px; }
+  .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .take { background: var(--faint); border-radius: 14px; padding: 20px 22px; font-size: 19px; line-height: 1.4; }
+  .take .t { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Обложка -->
+<section class="slide" style="padding:0; flex-direction:row;">
+  <div class="bar"></div>
+  <div style="flex: 0 0 560px; padding: 64px 40px 48px 72px; display:flex; flex-direction:column; justify-content:center;">
+    <div class="kicker">Проект №35 · НИУ ВШЭ · EDA</div>
+    <h1 style="font-size:46px;">Что, кроме самой подделки, отличает настоящее лицо от фейка?</h1>
+    <p class="muted" style="margin-top:22px; font-size:22px;">Разведочный анализ датасета OpenForensics для детекции дипфейков на фото лиц</p>
+    <p style="margin-top:40px; font-size:20px;"><b>Андрей Устамчук</b></p>
+  </div>
+  <div style="flex:1; position:relative; background:#11141a;">
+    <img src="img/hero_frame.jpg" style="width:100%; height:100%; object-fit:contain; border-radius:0;">
+    <div style="position:absolute; left:20px; bottom:20px; background:rgba(255,255,255,.92); border-radius:10px; padding:10px 14px; font-size:15px;">
+      <span class="tag real">R</span> настоящее лицо &nbsp; <span class="tag fake">F</span> подменённое лицо
+    </div>
+  </div>
+</section>
+
+<!-- 2. Задача и данные -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Задача и данные</div>
+  <h2>Модель должна найти подделку, а не «лазейку»</h2>
+  <div class="row">
+    <div class="col" style="flex:1.05; gap:22px;">
+      <p>По фото лица ответить: <span class="tag real">real</span> или <span class="tag fake">fake</span>.</p>
+      <div class="callout fake"><b>Главный риск: шорткат.</b> Если, например, подделки в среднем крупнее, модель выучит размер лица и провалится на реальных фото.</div>
+      <p class="muted" style="font-size:19px;">Поэтому EDA ищет всё, чем real и fake различаются <b>помимо</b> самой подделки.</p>
+    </div>
+    <div class="stats" style="flex:1; grid-template-columns:1fr 1fr; align-content:start;">
+      <div class="stat"><div class="num">70 300</div><div class="lbl">фото из Open Images (Flickr): праздники, толпы, селфи</div></div>
+      <div class="stat"><div class="num">215 929</div><div class="lbl">лиц, метка стоит на лице, а не на фото</div></div>
+      <div class="stat"><div class="num">56 / 31 / 42%</div><div class="lbl">доля настоящих лиц в Train / Val / Test-Dev</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">генератор подделок (GAN, 2021) на весь датасет</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>2</span></div>
+</section>
+
+<!-- 3. Как сделана подделка -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Как выглядит подделка</div>
+  <div class="row" style="gap:44px;">
+    <div class="col" style="flex:0 0 430px; justify-content:center; gap:22px;">
+      <h2 style="margin-bottom:6px;">Генератор меняет только лицо</h2>
+      <ul class="points">
+        <li>Одно и то же фото есть в двух копиях: в одной лицо настоящее, в другой подменено</li>
+        <li>Меняются черты лица, иногда возраст и очки. Поза, свет, фон остаются</li>
+        <li>Шов почти не виден глазом: люди угадывают подделку в <b>60%</b> случаев</li>
+      </ul>
+      <div class="callout accent"><b>16,7 тыс.</b> таких пар «до и после» в датасете: по ним видно, что именно меняет генератор</div>
+    </div>
+    <div class="fig"><img src="img/before_after.jpg" style="max-height:600px;"></div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>3</span></div>
+</section>
+
+<!-- 4. Можно ли доверять данным -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Качество данных</div>
+  <h2>Данным можно доверять, но с тремя оговорками</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px 40px;">
+    <ul class="points"><li class="ok"><b>Тест честный:</b> одних и тех же фото в обучении и в тесте нет</li>
+      <li class="ok"><b>Формат одинаковый:</b> 1024 px, JPEG 100, без метаданных; формат файла метку не выдаёт</li></ul>
+    <ul class="points"><li class="warn"><b>70% фото в двух копиях</b> внутри одной части: делим данные только по исходному фото</li>
+      <li class="warn"><b>21% настоящих лиц в Val:</b> в их кроп попадает подменённый сосед, убираем из обучения</li>
+      <li class="warn"><b>Лица меньше 32 px:</b> подделки не видно, исключаем</li></ul>
+  </div>
+  <div class="fig" style="margin-top:14px;"><img src="img/copies.jpg" style="max-height:300px;"></div>
+  <div class="cap" style="text-align:center;">Две копии одного фото и карта разницы: совпадает всё, кроме подменённых лиц</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>4</span></div>
+</section>
+
+<!-- 5. Ловушка: рамка -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Ловушка №1 · разметка</div>
+  <h2>Разметка сама подсказывает ответ</h2>
+  <div class="row" style="flex-direction:column; gap:14px;">
+    <div style="display:flex; gap:26px; align-items:center;">
+      <p style="flex:1;">Авторы обводили подделку <b>теснее</b>, чем то же лицо в настоящей копии (в 95% пар). Если резать кадр по такой рамке, подделка выходит «приближенной».</p>
+      <div class="callout fake" style="flex:0 0 400px;"><span class="big" style="color:#b0461c;">0,82–0,85</span><br><span style="font-size:17px;">AUC одного числа «насколько крупно лицо в кадре». Ни одного пикселя подделки, а метка угадывается</span></div>
+    </div>
+    <div class="fig" style="flex:0 0 auto;"><img src="img/crops_det_ann.jpg" style="max-height:262px;"></div>
+    <p style="font-size:19px;"><b>Решение:</b> вырезаем лица по <b>детектору лиц</b>, у него рамка одинакова для real и fake (площадь 0,999). Правило для всей команды.</p>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>5</span></div>
+</section>
+
+<!-- 6. Ловушка: состав фото -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Ловушка №2 · какие фото выбирали</div>
+  <h2>«Подделки крупнее» оказалось иллюзией</h2>
+  <div class="row" style="flex-direction:column; gap:18px;">
+    <div style="display:flex; gap:22px;">
+      <div class="callout accent" style="flex:1;"><b>В целом</b> fake крупнее real.<br><b>На одном и том же фото</b> разницы нет.</div>
+      <div class="callout accent" style="flex:1;">Причина: подделки чаще брали из фото на двоих (крупные лица), настоящие лица из групповых.</div>
+      <div class="callout fake" style="flex:1;"><b>Число лиц на фото</b> угадывает метку с AUC <b>0,70</b>: «толпа» почти всегда значит real.</div>
+    </div>
+    <div class="fig"><img src="img/composition.jpg" style="max-height:300px;"></div>
+    <p class="muted" style="font-size:18px;">Это парадокс Симпсона: общий вывод переворачивается внутри групп. Решение: выравнивать размер и число лиц между классами при обучении.</p>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>6</span></div>
+</section>
+
+<!-- 7. Условия съёмки -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Условия съёмки</div>
+  <h2>Что есть в данных и что подсказывает метку</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:16px;">
+      <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
+        <div class="stat"><div class="num" style="font-size:38px;">~2/3</div><div class="lbl">анфас</div></div>
+        <div class="stat"><div class="num" style="font-size:38px;">~1/3</div><div class="lbl">полупрофиль</div></div>
+        <div class="stat"><div class="num" style="font-size:38px; color:#b0461c;">~1%</div><div class="lbl">профиль: не проверить</div></div>
+      </div>
+      <ul class="points" style="margin-top:6px;">
+        <li>Лица от ~20 до ~365 px; в Val и Test-Dev в 2–2,6 раза крупнее, чем в Train</li>
+        <li>Свет любой, от тёмных до засвеченных лиц</li>
+        <li class="warn">Сильнее всего метку подсказывают <b>число лиц</b>, <b>зернистость</b> и <b>мелкая рябь</b>. Зернистость у подделок выше даже при равном размере лица: это похоже на след генератора</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0 0 590px; justify-content:center;">
+      <img src="img/radar.jpg" style="max-height:540px;">
+      <div class="cap">AUC каждого признака: 0,5 = не подсказывает метку</div>
+    </div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>7</span></div>
+</section>
+
+<!-- 8. Модели -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Первая модель (baseline)</div>
+  <h2>Внутри датасета подделку найти легко</h2>
+  <div class="ladder">
+    <div class="step">
+      <div class="name">Простая модель</div>
+      <div class="desc">спектр картинки (сколько «мелкой ряби») + логистическая регрессия</div>
+      <div class="auc">AUC <b>0,84</b></div>
+      <div class="meter"><div style="width:4%"></div></div>
+      <div class="catch">ловит <b>3–4</b> из 100</div>
+    </div>
+    <div class="step">
+      <div class="name">ResNet-18 «как есть»</div>
+      <div class="desc">готовая сеть, обученная на обычных фото; простая формула поверх 3-го этапа</div>
+      <div class="auc">AUC <b>0,93</b></div>
+      <div class="meter"><div style="width:36%"></div></div>
+      <div class="catch">ловит <b>34–39</b> из 100</div>
+    </div>
+    <div class="step best">
+      <div class="name">ResNet-18 доученная</div>
+      <div class="desc">дообучили последний этап сети на наших лицах</div>
+      <div class="auc">AUC <b>0,995</b></div>
+      <div class="meter"><div style="width:93%"></div></div>
+      <div class="catch">ловит <b>90–96</b> из 100</div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:22px; font-size:18px;">«Ловит из 100» = сколько подделок модель находит, если ложно обвиняет не больше 1 настоящего лица из 100. AUC: 0,5 = монетка, 1 = без ошибок.</p>
+  <div class="callout accent" style="margin-top:14px; font-size:19px;">Подделку выдаёт <b>текстура среднего масштаба</b> (кожа, мелкие черты): лучше всего она видна на 3-м из 4 этапов обработки сети.</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>8</span></div>
+</section>
+
+<!-- 9. Куда смотрит модель -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Проверка на shortcut learning</div>
+  <h2>Модель смотрит на лицо, а не на фон</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:12px;">
+      <img src="img/gradcam.jpg">
+      <div class="cap">Grad-CAM: красное = это место сильнее всего повлияло на ответ</div>
+      <ul class="points" style="margin-top:10px;">
+        <li class="ok"><b>2/3 внимания</b> на самом лице, хотя лицо занимает треть кадра</li>
+        <li class="ok">После дообучения лица разделились на два облака: у <b>97%</b> лиц ближайшие соседи с той же меткой, а размер лица и число людей перемешаны</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0 0 250px; justify-content:center;">
+      <img src="img/umap_label.jpg" style="max-height:540px;">
+      <div class="cap">UMAP: как сеть раскладывает лица до и после дообучения</div>
+    </div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>9</span></div>
+</section>
+
+<!-- 10. Слабые места -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Где модель ошибается</div>
+  <h2>Крупные и тёмные лица труднее</h2>
+  <div class="row" style="flex-direction:column; gap:18px;">
+    <div class="fig"><img src="img/bins_chart.jpg" style="max-height:340px;"></div>
+    <div style="display:flex; gap:22px;">
+      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px;">98–99 → 83</div><div class="lbl">из 100: лица 64–128 px против лиц от 256 px (неожиданно: крупные труднее)</div></div>
+      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px;">74</div><div class="lbl">из 100 на тёмных лицах (на средних 91–93): в тенях следов подделки не видно</div></div>
+      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px; color:#b0461c;">&lt; 200</div><div class="lbl">профилей на класс в тестовых частях: на профилях сервис отвечает «недостаточно данных»</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>10</span></div>
+</section>
+
+<!-- 11. Аугментации -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Аугментации</div>
+  <h2>Без аугментаций сжатие отнимает треть подделок</h2>
+  <div class="row">
+    <div class="fig" style="flex:1.9;"><img src="img/aug_chart.jpg"></div>
+    <div class="col" style="flex:1; justify-content:center; gap:16px;">
+      <p>В датасете все фото почти без сжатия, а в жизни их сжимают мессенджеры и соцсети.</p>
+      <ul class="points">
+        <li class="ok"><b>Подходят:</b> отражение, сжатие JPEG, случайный масштаб кадра, лёгкое размытие</li>
+        <li><b>Не помогло:</b> сильное изменение цвета</li>
+        <li class="warn"><b>Не подходит:</b> смешивание двух фото (Mixup, CutMix): метка теряет смысл</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>EDA OpenForensics</span><span>11</span></div>
+</section>
+
+<!-- 12. Итог -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Итог</div>
+  <h2>Что мы узнали и что дальше</h2>
+  <div class="takeaways">
+    <div class="take"><div class="t">Данные надёжны, но с ловушками</div>копии фото внутри частей, тесная рамка у подделок, «толпа = real»</div>
+    <div class="take"><div class="t">Правила обучения</div>лица по детектору, деление по исходному фото, выравнивание размера и числа лиц</div>
+    <div class="take"><div class="t">Baseline записан</div>простая модель AUC 0,84; ResNet-18 AUC 0,995, ловит 90–96 подделок из 100</div>
+    <div class="take"><div class="t">Модель честная, но хрупкая</div>смотрит на лицо; слабее на крупных, тёмных и сжатых фото, аугментации это чинят</div>
+  </div>
+  <div class="callout fake" style="margin-top:22px; font-size:21px;"><b>Главное ограничение:</b> все подделки сделаны одним генератором 2021 года. Следующий шаг: проверить модель на подделках других генераторов (140k, DF40).</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>12</span></div>
+</section>
+
+</body>
+</html>

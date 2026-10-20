@@ -6,58 +6,67 @@
 <style>
   @page { size: 1280px 720px; margin: 0; }
   :root {
-    --ink: #1f2430; --muted: #6b7280; --faint: #eef0f3; --line: #dfe2e7;
+    --ink: #1f2430; --muted: #646b78; --faint: #f1f3f6; --line: #dfe2e7;
     --real: #1baf7a; --fake: #eb6834; --accent: #2a78d6; --bg: #ffffff;
     --real-bg: #e7f6f0; --fake-bg: #fdeee6; --accent-bg: #e8f1fc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--ink);
     font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 56px 64px 48px;
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 44px 60px 92px 64px;
     page-break-after: always; break-after: page; display: flex; flex-direction: column; }
   .slide:last-child { page-break-after: auto; break-after: auto; }
-  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; }
-  h2 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-bottom: 26px; }
-  p, li { font-size: 21px; line-height: 1.42; }
-  .muted { color: var(--muted); }
-  .footer { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between;
-    font-size: 13px; color: var(--muted); }
   .bar { position: absolute; left: 0; top: 0; width: 8px; height: 100%; background: linear-gradient(var(--real), var(--accent) 50%, var(--fake)); }
-  .row { display: flex; gap: 36px; flex: 1; min-height: 0; }
+  .kicker { font-size: 14px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; }
+  h2 { font-size: 31px; line-height: 1.16; font-weight: 700; letter-spacing: -.01em; margin-bottom: 18px; }
+  p, li { font-size: 18px; line-height: 1.42; }
+  b { font-weight: 700; }
+  .muted { color: var(--muted); }
+  .small { font-size: 15px; line-height: 1.4; }
+  .row { display: flex; gap: 32px; flex: 1; min-height: 0; }
   .col { display: flex; flex-direction: column; min-height: 0; }
-  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
-  .fig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .cap { font-size: 15px; color: var(--muted); margin-top: 8px; }
-  ul.points { list-style: none; display: flex; flex-direction: column; gap: 16px; }
-  ul.points li { padding-left: 30px; position: relative; }
-  ul.points li::before { content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .fig { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cap { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.35; text-align: center; }
+  ul.points { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  ul.points li { padding-left: 24px; position: relative; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
   ul.points li.ok::before { background: var(--real); }
   ul.points li.warn::before { background: var(--fake); }
-  b { font-weight: 700; }
-  .tag { display: inline-block; font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+  ol.steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 9px; }
+  ol.steps li { counter-increment: s; padding-left: 38px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: white; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .tag { display: inline-block; font-size: 14px; font-weight: 700; padding: 2px 9px; border-radius: 6px; }
   .tag.real { background: var(--real-bg); color: #0d7a52; } .tag.fake { background: var(--fake-bg); color: #b0461c; }
-  .stats { display: grid; gap: 18px; }
-  .stat { background: var(--faint); border-radius: 14px; padding: 20px 22px; }
-  .stat .num { font-size: 46px; font-weight: 750; letter-spacing: -.02em; line-height: 1; }
-  .stat .lbl { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
-  .callout { border-radius: 14px; padding: 18px 22px; font-size: 20px; line-height: 1.4; }
-  .callout.fake { background: var(--fake-bg); } .callout.real { background: var(--real-bg); } .callout.accent { background: var(--accent-bg); }
-  .big { font-size: 64px; font-weight: 780; letter-spacing: -.02em; line-height: 1; }
-  .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 6px; }
-  .step { border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--line); }
+  .box { background: var(--faint); border-radius: 12px; padding: 14px 18px; }
+  .box.real { background: var(--real-bg); } .box.fake { background: var(--fake-bg); } .box.accent { background: var(--accent-bg); }
+  .box .t { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .box p, .box li { font-size: 16.5px; }
+  .num { font-size: 40px; font-weight: 760; letter-spacing: -.02em; line-height: 1.05; }
+  .lbl { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .next { position: absolute; left: 64px; right: 60px; bottom: 44px; font-size: 16px; color: var(--accent); font-weight: 600;
+    border-top: 1px solid var(--line); padding-top: 10px; }
+  .next::before { content: "→ "; }
+  .footer { position: absolute; left: 64px; right: 60px; bottom: 16px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  table.t th { text-align: left; font-weight: 700; padding: 6px 10px; border-bottom: 2px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  table.t td.n { white-space: nowrap; }
+  table.t td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.32; }
+  .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 9px; border: 2px solid var(--line); }
   .step.best { border-color: var(--accent); background: var(--accent-bg); }
-  .step .name { font-size: 22px; font-weight: 700; }
-  .step .desc { font-size: 16px; color: var(--muted); line-height: 1.35; min-height: 44px; }
-  .step .auc { font-size: 17px; color: var(--muted); }
-  .step .auc b { font-size: 40px; color: var(--ink); letter-spacing: -.02em; }
-  .meter { height: 14px; border-radius: 7px; background: #e3e6eb; overflow: hidden; }
-  .meter > div { height: 100%; border-radius: 7px; background: var(--accent); }
-  .step .catch { font-size: 18px; }
-  .step .catch b { font-size: 26px; }
-  .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .take { background: var(--faint); border-radius: 14px; padding: 20px 22px; font-size: 19px; line-height: 1.4; }
-  .take .t { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .step .name { font-size: 20px; font-weight: 700; }
+  .step .desc { font-size: 15px; color: var(--muted); line-height: 1.35; min-height: 40px; }
+  .step .auc { font-size: 16px; color: var(--muted); } .step .auc b { font-size: 34px; color: var(--ink); }
+  .meter { height: 12px; border-radius: 6px; background: #e3e6eb; overflow: hidden; } .meter > div { height: 100%; border-radius: 6px; background: var(--accent); }
+  .agenda { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; flex: 1; }
+  .agenda .q { border-radius: 14px; padding: 18px 20px; }
+  .agenda .q .qt { font-size: 20px; font-weight: 700; margin-bottom: 12px; line-height: 1.25; }
+  .agenda .q li { font-size: 17px; margin-bottom: 7px; }
 </style>
 </head>
 <body>
@@ -65,239 +74,602 @@
 <!-- 1. Обложка -->
 <section class="slide" style="padding:0; flex-direction:row;">
   <div class="bar"></div>
-  <div style="flex: 0 0 560px; padding: 64px 40px 48px 72px; display:flex; flex-direction:column; justify-content:center;">
-    <div class="kicker">Проект №35 · НИУ ВШЭ · EDA</div>
-    <h1 style="font-size:46px;">Что, кроме самой подделки, отличает настоящее лицо от фейка?</h1>
-    <p class="muted" style="margin-top:22px; font-size:22px;">Разведочный анализ датасета OpenForensics для детекции дипфейков на фото лиц</p>
-    <p style="margin-top:40px; font-size:20px;"><b>Андрей Устамчук</b></p>
+  <div style="flex: 0 0 540px; padding: 60px 36px 48px 72px; display:flex; flex-direction:column; justify-content:center;">
+    <div class="kicker">Проект №35 · НИУ ВШЭ · разведочный анализ данных</div>
+    <h1>Что, кроме самой подделки, отличает настоящее лицо от фейка?</h1>
+    <p class="muted" style="margin-top:20px; font-size:21px;">Разведочный анализ (EDA) датасета OpenForensics для детекции дипфейков на фотографиях лиц</p>
+    <p style="margin-top:36px; font-size:20px;"><b>Андрей Устамчук</b></p>
   </div>
-  <div style="flex:1; position:relative; background:#11141a;">
-    <img src="img/hero_frame.jpg" style="width:100%; height:100%; object-fit:contain; border-radius:0;">
-    <div style="position:absolute; left:20px; bottom:20px; background:rgba(255,255,255,.92); border-radius:10px; padding:10px 14px; font-size:15px;">
-      <span class="tag real">R</span> настоящее лицо &nbsp; <span class="tag fake">F</span> подменённое лицо
+  <div style="flex:1; display:flex; flex-direction:column; background:#11141a;">
+    <div style="flex:1; min-height:0; display:flex; align-items:center;"><img src="img/hero_frame.jpg" style="width:100%; border-radius:0;"></div>
+    <div style="background:#1b1f27; color:#e9ecf1; padding:14px 20px; font-size:14.5px; line-height:1.45;">
+      Фото из датасета OpenForensics (часть Test-Dev). Рамки нарисованы по разметке датасета:
+      <span class="tag real">R</span> настоящее лицо, <span class="tag fake">F</span> лицо, подменённое нейросетью.
+      Два лица из трёх здесь не настоящие.
     </div>
   </div>
 </section>
 
-<!-- 2. Задача и данные -->
+<!-- 2. План -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Задача и данные</div>
-  <h2>Модель должна найти подделку, а не «лазейку»</h2>
-  <div class="row">
-    <div class="col" style="flex:1.05; gap:22px;">
-      <p>По фото лица ответить: <span class="tag real">real</span> или <span class="tag fake">fake</span>.</p>
-      <div class="callout fake"><b>Главный риск: шорткат.</b> Если, например, подделки в среднем крупнее, модель выучит размер лица и провалится на реальных фото.</div>
-      <p class="muted" style="font-size:19px;">Поэтому EDA ищет всё, чем real и fake различаются <b>помимо</b> самой подделки.</p>
-    </div>
-    <div class="stats" style="flex:1; grid-template-columns:1fr 1fr; align-content:start;">
-      <div class="stat"><div class="num">70 300</div><div class="lbl">фото из Open Images (Flickr): праздники, толпы, селфи</div></div>
-      <div class="stat"><div class="num">215 929</div><div class="lbl">лиц, метка стоит на лице, а не на фото</div></div>
-      <div class="stat"><div class="num">56 / 31 / 42%</div><div class="lbl">доля настоящих лиц в Train / Val / Test-Dev</div></div>
-      <div class="stat"><div class="num">1</div><div class="lbl">генератор подделок (GAN, 2021) на весь датасет</div></div>
-    </div>
+  <div class="kicker">План анализа</div>
+  <h2>8 шагов, которые отвечают на три вопроса</h2>
+  <div class="agenda">
+    <div class="q box accent"><div class="qt">1. Можно ли доверять данным?</div>
+      <ol class="steps"><li>Датасет: из чего собран</li><li>Дубли и утечки между частями</li><li>Что подаём модели и где метки ошибаются</li><li>Визуальный осмотр подделок</li></ol></div>
+    <div class="q box"><div class="qt">2. Чем настоящие и поддельные лица различаются, кроме самой подделки?</div>
+      <ol class="steps" style="counter-reset: s 4;"><li>Числовые признаки каждого лица</li><li>Проверка признаков: пропуски, выбросы</li><li>Условия съёмки: размер, поворот, свет</li></ol></div>
+    <div class="q box fake"><div class="qt">3. Что из этого следует для модели?</div>
+      <ol class="steps" style="counter-reset: s 7;"><li>Первая модель (baseline), куда она смотрит и какие искажения при обучении помогают</li></ol></div>
   </div>
+  <div class="next">Начинаем с того, что лежит в датасете</div>
   <div class="footer"><span>EDA OpenForensics</span><span>2</span></div>
 </section>
 
-<!-- 3. Как сделана подделка -->
+<!-- 3. Шаг 1: датасет -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Как выглядит подделка</div>
-  <div class="row" style="gap:44px;">
-    <div class="col" style="flex:0 0 430px; justify-content:center; gap:22px;">
-      <h2 style="margin-bottom:6px;">Генератор меняет только лицо</h2>
+  <div class="kicker">Шаг 1 · Датасет</div>
+  <h2>OpenForensics: обычные фото людей, часть лиц подменена</h2>
+  <div class="row">
+    <div class="col" style="flex:1.05; gap:12px;">
       <ul class="points">
-        <li>Одно и то же фото есть в двух копиях: в одной лицо настоящее, в другой подменено</li>
-        <li>Меняются черты лица, иногда возраст и очки. Поза, свет, фон остаются</li>
-        <li>Шов почти не виден глазом: люди угадывают подделку в <b>60%</b> случаев</li>
+        <li><b>Авторы:</b> Le et al., ICCV 2021. Берём оригинальную версию с Zenodo (лицензия CC BY 4.0)</li>
+        <li><b>Источник фото:</b> Google Open Images (Flickr): праздники, групповые снимки, селфи, портреты</li>
+        <li>Часть лиц на каждом фото авторы <b>заменили лицами несуществующих людей</b>, нарисованными нейросетью</li>
+        <li>Поэтому <b>метка стоит на каждом лице, а не на фото</b>: на одном снимке бывают и настоящие, и подменённые лица</li>
+        <li><b>Разметка</b> к каждому лицу: рамка (прямоугольник), точный контур лица (маска) и метка <span class="tag real">real</span> / <span class="tag fake">fake</span></li>
       </ul>
-      <div class="callout accent"><b>16,7 тыс.</b> таких пар «до и после» в датасете: по ним видно, что именно меняет генератор</div>
     </div>
-    <div class="fig"><img src="img/before_after.jpg" style="max-height:600px;"></div>
+    <div class="col" style="flex:1; gap:12px;">
+      <div class="grid2">
+        <div class="box"><div class="num">70 300</div><div class="lbl">фотографий</div></div>
+        <div class="box"><div class="num">215 929</div><div class="lbl">размеченных лиц</div></div>
+      </div>
+      <div class="fig"><img src="img/split_chart.jpg" style="width:100%; max-height:none;"></div>
+      <div class="cap">Авторы разделили данные на три части: на Train модель учится, на Val и Test-Dev её проверяют. Доля настоящих лиц в частях разная</div>
+    </div>
   </div>
+  <div class="next">Как именно авторы подменяли лица</div>
   <div class="footer"><span>EDA OpenForensics</span><span>3</span></div>
 </section>
 
-<!-- 4. Можно ли доверять данным -->
+<!-- 4. Как сделаны подделки -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Качество данных</div>
-  <h2>Данным можно доверять, но с тремя оговорками</h2>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px 40px;">
-    <ul class="points"><li class="ok"><b>Тест честный:</b> одних и тех же фото в обучении и в тесте нет</li>
-      <li class="ok"><b>Формат одинаковый:</b> 1024 px, JPEG 100, без метаданных; формат файла метку не выдаёт</li></ul>
-    <ul class="points"><li class="warn"><b>70% фото в двух копиях</b> внутри одной части: делим данные только по исходному фото</li>
-      <li class="warn"><b>21% настоящих лиц в Val:</b> в их кроп попадает подменённый сосед, убираем из обучения</li>
-      <li class="warn"><b>Лица меньше 32 px:</b> подделки не видно, исключаем</li></ul>
+  <div class="kicker">Шаг 1 · Как сделаны подделки</div>
+  <div class="row" style="gap:36px;">
+    <div class="col" style="flex:0 0 520px; gap:14px;">
+      <h2 style="margin-bottom:4px;">Нейросеть рисует новое лицо и вклеивает его в фото</h2>
+      <ol class="steps">
+        <li>На фото находят лица и ставят 68 опорных точек (глаза, нос, рот, овал)</li>
+        <li>Отбирают пригодные для подмены лица: крупные и чёткие</li>
+        <li>Нейросеть-генератор (GAN) рисует лицо несуществующего человека в той же позе и свете</li>
+        <li>Детектор подделок XceptionNet проверяет результат: если распознал, лицо рисуют заново</li>
+        <li>Новое лицо вклеивают по контуру с подгонкой цвета, чтобы шов был незаметен</li>
+      </ol>
+      <div class="box fake"><p><b>Важно:</b> все подделки сделаны <b>одним методом 2021 года</b>, а подменяли только пригодные лица. Значит, real и fake могут различаться не только подделкой</p></div>
+    </div>
+    <div class="fig"><img src="img/before_after.jpg" style="max-height:540px;">
+      <div class="cap">Одно лицо в двух копиях фото: оригинал, подделка и карта пикселей, которые изменил генератор</div></div>
   </div>
-  <div class="fig" style="margin-top:14px;"><img src="img/copies.jpg" style="max-height:300px;"></div>
-  <div class="cap" style="text-align:center;">Две копии одного фото и карта разницы: совпадает всё, кроме подменённых лиц</div>
+  <div class="next">Проверим, чем подменённые лица отличаются от настоящих, кроме подделки</div>
   <div class="footer"><span>EDA OpenForensics</span><span>4</span></div>
 </section>
 
-<!-- 5. Ловушка: рамка -->
+<!-- 5. Баланс -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Ловушка №1 · разметка</div>
-  <h2>Разметка сама подсказывает ответ</h2>
+  <div class="kicker">Шаг 1 · Баланс классов</div>
+  <h2>Настоящие и подменённые лица взяты с разных фото</h2>
   <div class="row" style="flex-direction:column; gap:14px;">
-    <div style="display:flex; gap:26px; align-items:center;">
-      <p style="flex:1;">Авторы обводили подделку <b>теснее</b>, чем то же лицо в настоящей копии (в 95% пар). Если резать кадр по такой рамке, подделка выходит «приближенной».</p>
-      <div class="callout fake" style="flex:0 0 400px;"><span class="big" style="color:#b0461c;">0,82–0,85</span><br><span style="font-size:17px;">AUC одного числа «насколько крупно лицо в кадре». Ни одного пикселя подделки, а метка угадывается</span></div>
+    <div class="grid3">
+      <div class="box"><div class="num">99%</div><div class="lbl">настоящих лиц взяты с групповых фото, где есть и настоящие, и подменённые лица</div></div>
+      <div class="box"><div class="num">28%</div><div class="lbl">подменённых лиц в Train взяты с фото, где подменены все лица (обычно фото на двоих)</div></div>
+      <div class="box"><div class="num">73 → 85 px</div><div class="lbl">медианный размер настоящего и подменённого лица в Train</div></div>
     </div>
-    <div class="fig" style="flex:0 0 auto;"><img src="img/crops_det_ann.jpg" style="max-height:262px;"></div>
-    <p style="font-size:19px;"><b>Решение:</b> вырезаем лица по <b>детектору лиц</b>, у него рамка одинакова для real и fake (площадь 0,999). Правило для всей команды.</p>
+    <div class="fig"><img src="img/composition.jpg" style="max-height:255px;">
+      <div class="cap">Train. Слева: доля лиц каждого класса по типу фото. Справа: медианный размер лица на фото каждого типа (пунктир: по классу в целом)</div></div>
+    <p class="small"><b>Что это значит.</b> Классы различаются не только подделкой, но и тем, откуда взяты лица. Модель может научиться отличать классы по такому побочному признаку (например, «групповое фото значит настоящее лицо»). Такой побочный признак называют <b>шорткатом</b>: на этом датасете он работает, в жизни нет.</p>
   </div>
+  <div class="next">Прежде чем сравнивать классы, проверим, нет ли в данных повторов</div>
   <div class="footer"><span>EDA OpenForensics</span><span>5</span></div>
 </section>
 
-<!-- 6. Ловушка: состав фото -->
+<!-- 6. Шаг 2: дубли -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Ловушка №2 · какие фото выбирали</div>
-  <h2>«Подделки крупнее» оказалось иллюзией</h2>
-  <div class="row" style="flex-direction:column; gap:18px;">
-    <div style="display:flex; gap:22px;">
-      <div class="callout accent" style="flex:1;"><b>В целом</b> fake крупнее real.<br><b>На одном и том же фото</b> разницы нет.</div>
-      <div class="callout accent" style="flex:1;">Причина: подделки чаще брали из фото на двоих (крупные лица), настоящие лица из групповых.</div>
-      <div class="callout fake" style="flex:1;"><b>Число лиц на фото</b> угадывает метку с AUC <b>0,70</b>: «толпа» почти всегда значит real.</div>
+  <div class="kicker">Шаг 2 · Дубли и утечки</div>
+  <h2>Почти каждое фото есть в двух копиях, но только внутри одной части</h2>
+  <div class="row" style="flex-direction:column; gap:12px;">
+    <div class="grid2" style="gap:22px;">
+      <div><p><b>Зачем.</b> Если одно и то же фото попало и в обучение, и в проверку, модель его «помнит», и качество на проверке завышено.</p>
+        <p style="margin-top:8px;"><b>Как искали.</b> Для каждого фото считали «отпечаток» (хэш), похожие пары сравнивали по пикселям фона.</p></div>
+      <ul class="points">
+        <li class="ok"><b>45 281</b> исходных фото (в статье 45 473), у <b>70%</b> фото есть копия</li>
+        <li class="ok">Копии всегда лежат в одной части: <b>между Train, Val и Test-Dev копий нет</b></li>
+        <li class="ok">Соседние снимки одной серии в разных частях: 0,06–0,12% фото</li>
+        <li class="warn"><b>Решение:</b> делить Train на части только по исходному фото</li>
+      </ul>
     </div>
-    <div class="fig"><img src="img/composition.jpg" style="max-height:300px;"></div>
-    <p class="muted" style="font-size:18px;">Это парадокс Симпсона: общий вывод переворачивается внутри групп. Решение: выравнивать размер и число лиц между классами при обучении.</p>
+    <div class="fig"><img src="img/copies.jpg" style="max-height:290px;">
+      <div class="cap">Две копии одного фото и карта их разницы: совпадает всё, кроме подменённых лиц</div></div>
   </div>
+  <div class="next">В двух копиях одно и то же лицо бывает и настоящим, и подменённым</div>
   <div class="footer"><span>EDA OpenForensics</span><span>6</span></div>
 </section>
 
-<!-- 7. Условия съёмки -->
+<!-- 7. Одно лицо в двух копиях -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Условия съёмки</div>
-  <h2>Что есть в данных и что подсказывает метку</h2>
+  <div class="kicker">Шаг 2 · Одно лицо в двух копиях фото</div>
   <div class="row">
-    <div class="col" style="flex:1; gap:16px;">
-      <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
-        <div class="stat"><div class="num" style="font-size:38px;">~2/3</div><div class="lbl">анфас</div></div>
-        <div class="stat"><div class="num" style="font-size:38px;">~1/3</div><div class="lbl">полупрофиль</div></div>
-        <div class="stat"><div class="num" style="font-size:38px; color:#b0461c;">~1%</div><div class="lbl">профиль: не проверить</div></div>
-      </div>
-      <ul class="points" style="margin-top:6px;">
-        <li>Лица от ~20 до ~365 px; в Val и Test-Dev в 2–2,6 раза крупнее, чем в Train</li>
-        <li>Свет любой, от тёмных до засвеченных лиц</li>
-        <li class="warn">Сильнее всего метку подсказывают <b>число лиц</b>, <b>зернистость</b> и <b>мелкая рябь</b>. Зернистость у подделок выше даже при равном размере лица: это похоже на след генератора</li>
-      </ul>
+    <div class="col" style="flex:1; gap:14px;">
+      <h2 style="margin-bottom:2px;">Готовые пары «до и после подмены»</h2>
+      <table class="t">
+        <tr><th>Лицо в двух копиях</th><th>Пар</th><th>Что это даёт</th></tr>
+        <tr><td>оба раза настоящее</td><td class="n"><b>29 827</b></td><td>одинаковые пиксели: 27% настоящих лиц в таблице повторяются</td></tr>
+        <tr><td>в одной копии настоящее, в другой подменено</td><td class="n"><b>16 705</b></td><td>пара «до и после» с одинаковым фоном и светом</td></tr>
+        <tr><td>подменено дважды</td><td class="n"><b>27 704</b></td><td>две разные подделки на месте одного лица</td></tr>
+      </table>
+      <div class="box accent"><p>По парам «до и после» видно, что меняет генератор, а что нет. Ими проверяем находки дальше (слайды 10, 17, 18, 19)</p></div>
     </div>
-    <div class="col" style="flex:0 0 590px; justify-content:center;">
-      <img src="img/radar.jpg" style="max-height:540px;">
-      <div class="cap">AUC каждого признака: 0,5 = не подсказывает метку</div>
-    </div>
+    <div class="fig" style="flex:0 0 340px;"><img src="img/pairs_gallery.jpg" style="max-height:500px;">
+      <div class="cap">Каждый ряд: одно лицо в разных копиях фото</div></div>
   </div>
+  <div class="next">Шаг 3: что именно подаётся модели и где метка может не совпадать с картинкой</div>
   <div class="footer"><span>EDA OpenForensics</span><span>7</span></div>
 </section>
 
-<!-- 8. Модели -->
+<!-- 8. Шаг 3: кроп -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Первая модель (baseline)</div>
-  <h2>Внутри датасета подделку найти легко</h2>
-  <div class="ladder">
-    <div class="step">
-      <div class="name">Простая модель</div>
-      <div class="desc">спектр картинки (сколько «мелкой ряби») + логистическая регрессия</div>
-      <div class="auc">AUC <b>0,84</b></div>
-      <div class="meter"><div style="width:4%"></div></div>
-      <div class="catch">ловит <b>3–4</b> из 100</div>
-    </div>
-    <div class="step">
-      <div class="name">ResNet-18 «как есть»</div>
-      <div class="desc">готовая сеть, обученная на обычных фото; простая формула поверх 3-го этапа</div>
-      <div class="auc">AUC <b>0,93</b></div>
-      <div class="meter"><div style="width:36%"></div></div>
-      <div class="catch">ловит <b>34–39</b> из 100</div>
-    </div>
-    <div class="step best">
-      <div class="name">ResNet-18 доученная</div>
-      <div class="desc">дообучили последний этап сети на наших лицах</div>
-      <div class="auc">AUC <b>0,995</b></div>
-      <div class="meter"><div style="width:93%"></div></div>
-      <div class="catch">ловит <b>90–96</b> из 100</div>
+  <div class="kicker">Шаг 3 · Что подаём модели</div>
+  <h2>Модель видит не всё фото, а квадрат вокруг лица (кроп)</h2>
+  <div class="row" style="flex-direction:column; gap:14px;">
+    <div class="fig" style="flex:0 0 auto;"><img src="img/crop_scales.jpg" style="max-height:255px;">
+      <div class="cap">Слева: фото с квадратами вокруг лица. Справа: кропы с запасом ×2,0, ×1,3 (вход модели) и ×1,0</div></div>
+    <div class="grid2" style="gap:22px;">
+      <div class="box"><div class="t">Кроп</div><p>Квадрат со стороной 1,3 × большая сторона рамки лица, уменьшенный до 256×256 px. Так режут лица в статьях (FaceForensics++), запас нужен, чтобы в кроп попал шов вклейки</p></div>
+      <div class="box"><div class="t">Типы фото</div><p>Смешанных фото (есть и настоящие, и подменённые лица) 58–74%. Фото, где все лица настоящие, почти нет: 0,1–1%. Поэтому модель работает с отдельными лицами, а не с целыми фото</p></div>
     </div>
   </div>
-  <p class="muted" style="margin-top:22px; font-size:18px;">«Ловит из 100» = сколько подделок модель находит, если ложно обвиняет не больше 1 настоящего лица из 100. AUC: 0,5 = монетка, 1 = без ошибок.</p>
-  <div class="callout accent" style="margin-top:14px; font-size:19px;">Подделку выдаёт <b>текстура среднего масштаба</b> (кожа, мелкие черты): лучше всего она видна на 3-м из 4 этапов обработки сети.</div>
+  <div class="next">В групповых фото в кроп попадают соседние лица</div>
   <div class="footer"><span>EDA OpenForensics</span><span>8</span></div>
 </section>
 
-<!-- 9. Куда смотрит модель -->
+<!-- 9. Чужое лицо в кропе -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Проверка на shortcut learning</div>
-  <h2>Модель смотрит на лицо, а не на фон</h2>
+  <div class="kicker">Шаг 3 · Соседнее лицо в кропе</div>
+  <h2>В кроп настоящего лица попадает подменённый сосед</h2>
   <div class="row">
-    <div class="col" style="flex:1; gap:12px;">
-      <img src="img/gradcam.jpg">
-      <div class="cap">Grad-CAM: красное = это место сильнее всего повлияло на ответ</div>
-      <ul class="points" style="margin-top:10px;">
-        <li class="ok"><b>2/3 внимания</b> на самом лице, хотя лицо занимает треть кадра</li>
-        <li class="ok">После дообучения лица разделились на два облака: у <b>97%</b> лиц ближайшие соседи с той же меткой, а размер лица и число людей перемешаны</li>
-      </ul>
+    <div class="col" style="flex:0 0 470px; gap:14px;">
+      <p>Метка у кропа «настоящее лицо», а на картинке видна часть подделки. Модель получает противоречивый пример.</p>
+      <table class="t">
+        <tr><th>Доля настоящих лиц, в кроп которых попадает подменённый сосед</th><th>Train</th><th>Val</th><th>Test-Dev</th></tr>
+        <tr><td>кроп ×1,3 (вход модели)</td><td>3,8%</td><td><b>21%</b></td><td>10,8%</td></tr>
+        <tr><td>кроп ×2,0 (больше фона)</td><td>13,8%</td><td><b>46,5%</b></td><td>27,1%</td></tr>
+      </table>
+      <p class="small muted">21% считается от настоящих лиц Val. Сами настоящие лица составляют 31% всех лиц Val (слайд 3)</p>
+      <div class="box fake"><p><b>Решение:</b> такие лица убираем из обучения, качество модели считаем с ними и без них</p></div>
     </div>
-    <div class="col" style="flex:0 0 250px; justify-content:center;">
-      <img src="img/umap_label.jpg" style="max-height:540px;">
-      <div class="cap">UMAP: как сеть раскладывает лица до и после дообучения</div>
-    </div>
+    <div class="fig"><img src="img/contam.jpg">
+      <div class="cap">Сверху: кроп, который получит модель, с меткой real. Снизу: тот же кроп с разметкой, красная рамка: подменённый сосед</div></div>
   </div>
+  <div class="next">Следующая проблема разметки: как обведены подменённые лица</div>
   <div class="footer"><span>EDA OpenForensics</span><span>9</span></div>
 </section>
 
-<!-- 10. Слабые места -->
+<!-- 10. Рамка подделки -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Где модель ошибается</div>
-  <h2>Крупные и тёмные лица труднее</h2>
-  <div class="row" style="flex-direction:column; gap:18px;">
-    <div class="fig"><img src="img/bins_chart.jpg" style="max-height:340px;"></div>
-    <div style="display:flex; gap:22px;">
-      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px;">98–99 → 83</div><div class="lbl">из 100: лица 64–128 px против лиц от 256 px (неожиданно: крупные труднее)</div></div>
-      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px;">74</div><div class="lbl">из 100 на тёмных лицах (на средних 91–93): в тенях следов подделки не видно</div></div>
-      <div class="stat" style="flex:1;"><div class="num" style="font-size:40px; color:#b0461c;">&lt; 200</div><div class="lbl">профилей на класс в тестовых частях: на профилях сервис отвечает «недостаточно данных»</div></div>
+  <div class="kicker">Шаг 3 · Рамка из разметки</div>
+  <h2>У подменённого лица рамка теснее, чем у того же лица в настоящей копии</h2>
+  <div class="row" style="flex-direction:column; gap:10px;">
+    <p>Контур (маска) настоящего лица обводит всё лицо до линии волос. Контур подменённого лица обводит только область, которую нарисовал генератор, без лба. Рамка в разметке строится по контуру. На 16 669 парах «до и после»: <b>рамка подделки меньше в 95% пар</b>, верх рамки ниже на 6% высоты лица.</p>
+    <div class="fig" style="flex:0 0 auto;"><img src="img/contours.jpg" style="max-height:225px;">
+      <div class="cap">Одно лицо: контур и рамка настоящей копии (зелёные) и подменённой (красные)</div></div>
+    <div class="grid2" style="gap:18px;">
+      <div class="box fake"><p><b>Чем опасно.</b> Если вырезать кроп по рамке разметки, подменённое лицо в кропе выглядит крупнее. Модель может отличать классы по кадрированию, а не по подделке</p></div>
+      <div class="box real"><p><b>Решение.</b> Вырезаем лица по рамке <b>детектора лиц</b> YuNet: программа сама находит лицо одинаково для real и fake (площадь рамки подделки 0,999 от настоящей)</p></div>
     </div>
   </div>
+  <div class="next">Не все размеченные лица пригодны для анализа</div>
   <div class="footer"><span>EDA OpenForensics</span><span>10</span></div>
 </section>
 
-<!-- 11. Аугментации -->
+<!-- 11. Проблемные лица -->
 <section class="slide">
   <div class="bar"></div>
-  <div class="kicker">Аугментации</div>
-  <h2>Без аугментаций сжатие отнимает треть подделок</h2>
+  <div class="kicker">Шаг 3 · Проблемные лица</div>
+  <h2>Мелкие, неразмеченные и противоречиво размеченные лица</h2>
+  <div class="grid3" style="flex:1; gap:18px;">
+    <div class="col" style="gap:8px;">
+      <div style="font-size:19px; font-weight:700;">Лица меньше 32 px</div>
+      <img src="img/tiny.jpg" style="max-height:200px;">
+      <p class="small"><b>Почему 32 px:</b> стандартная граница «маленького объекта» в разметке COCO. Лицо 20 px растягивается до 256 px в 13 раз, детали подделки исчезают.</p>
+      <p class="small"><b>Проверили:</b> детектор лиц находит 78% мелких подделок и только 53% мелких настоящих лиц: классы различаются чёткостью пятна, а не подделкой.</p>
+      <p class="small"><b>Решение:</b> исключаем (4% лиц Train, меньше 1% в Val и Test-Dev)</p>
+    </div>
+    <div class="col" style="gap:8px;">
+      <div style="font-size:19px; font-weight:700;">Неразмеченные лица</div>
+      <img src="img/unlabeled.jpg" style="max-height:200px;">
+      <p class="small">Детектор нашёл лица без разметки в <b>22,5% фото Train</b> (8–10% в Val и Test-Dev): люди на заднем плане, дети, закрытые лица.</p>
+      <p class="small"><b>Решение:</b> работаем только с размеченными лицами</p>
+    </div>
+    <div class="col" style="gap:8px;">
+      <div style="font-size:19px; font-weight:700;">Противоречивая разметка</div>
+      <img src="img/conflict.jpg" style="max-height:290px;">
+      <p class="small"><b>73 случая</b>, когда одно лицо размечено дважды: и как настоящее, и как подменённое.</p>
+      <p class="small"><b>Решение:</b> исключаем</p>
+    </div>
+  </div>
+  <div class="next">Шаг 4: посмотрим на подделки глазами</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>11</span></div>
+</section>
+
+<!-- 12. Шаг 4: визуальный осмотр -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 4 · Визуальный осмотр</div>
+  <h2>Угадайте: какие лица настоящие, а какие подменены?</h2>
+  <div class="row" style="flex-direction:column; gap:10px;">
+    <div class="fig"><img src="img/quiz.jpg" style="max-height:330px;"></div>
+    <div class="grid2" style="gap:18px;">
+      <div class="box"><p><b>Ответ:</b> подменены №2, 4, 7, 9, 12, 13, 16, 17, 18, 19, 22, 23. В статье OpenForensics люди угадывали в <b>59,7%</b> случаев, чуть лучше подбрасывания монетки</p></div>
+      <div class="box"><p><b>Что видно:</b> у части подделок слишком гладкая кожа, лицо мягче волос и фона, другой оттенок кожи, чем у шеи. Но многие выглядят естественно</p></div>
+    </div>
+  </div>
+  <div class="next">Глазами задачу не решить. Шаг 5: опишем каждое лицо числами</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>12</span></div>
+</section>
+
+<!-- 13. Шаг 5: признаки -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 5 · Числовые признаки лица</div>
+  <h2>Для каждого из 216 тыс. лиц посчитали условия съёмки</h2>
   <div class="row">
-    <div class="fig" style="flex:1.9;"><img src="img/aug_chart.jpg"></div>
-    <div class="col" style="flex:1; justify-content:center; gap:16px;">
-      <p>В датасете все фото почти без сжатия, а в жизни их сжимают мессенджеры и соцсети.</p>
+    <div class="col" style="flex:1.1; gap:12px;">
+      <table class="t">
+        <tr><th>Группа</th><th>Признаки</th><th>Как мерили</th></tr>
+        <tr><td><b>Геометрия</b></td><td>размер лица, доля кадра под лицом, положение в кадре, число лиц на фото</td><td>по разметке</td></tr>
+        <tr><td><b>Поза</b></td><td>поворот влево-вправо, наклон вверх-вниз, наклон к плечу</td><td>программа MediaPipe по 478 точкам лица</td></tr>
+        <tr><td><b>Свет</b></td><td>светлота лица (0 = чёрное, 100 = белое), боковой свет, светлота фона</td><td>по пикселям внутри контура лица</td></tr>
+        <tr><td><b>Качество</b></td><td>чёткость, зернистость (шум), доля мелкой ряби</td><td>по кропу лица 128×128</td></tr>
+      </table>
+      <p class="small muted">Модели эти числа не даём: они нужны, чтобы проверить, чем классы различаются помимо подделки</p>
+    </div>
+    <div class="col" style="flex:1; gap:8px; justify-content:center;">
+      <div class="box accent"><p><b>Можно ли верить прибору?</b> Поворот головы сравнили со вторым, независимым прибором (детектор YuNet). Показания согласуются: корреляция <b>0,83</b></p></div>
+      <img src="img/instruments.jpg">
+      <div class="cap">Слева: показания двух приборов. Справа: лица, разложенные по углу поворота</div>
+    </div>
+  </div>
+  <div class="next">Шаг 6: проверим сами признаки: пропуски, ошибки, выбросы</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>13</span></div>
+</section>
+
+<!-- 14. Шаг 6: пропуски и выбросы -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 6 · Проверка признаков</div>
+  <h2>Пропуски не случайны, выбросы настоящие, брака почти нет</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:10px;">
+      <div class="box"><div class="t">Пропуски</div><p>Поза не измерена у 2,3% лиц. Не случайно: прибор не находит мелкие (61% настоящих лиц меньше 32 px) и сильно повёрнутые лица. <b>Решение:</b> не заполняем, отдельная категория «не измерено»</p></div>
+      <img src="img/missing.jpg" style="max-height:190px; align-self:center;">
+      <div class="cap">Лица без позы (оранжевый) повёрнуты сильнее по второму прибору</div>
+    </div>
+    <div class="col" style="flex:1.25; gap:10px;">
+      <div class="grid2">
+        <div class="box"><div class="t">Ошибочные значения</div><p>Углы больше 90°, светлота вне 0–100: не найдено</p></div>
+        <div class="box"><div class="t">«Лица», которые не лица</div><p>49 из 159 тыс. крупных рамок: почти все оказались настоящими лицами в трудных условиях</p></div>
+      </div>
+      <div class="box"><div class="t">Выбросы</div><p>Очень тёмные, засвеченные, шумные лица: это реальные условия съёмки, а не брак. Оставляем</p></div>
+      <img src="img/outliers.jpg" style="max-height:150px; align-self:center;">
+    </div>
+  </div>
+  <div class="next">Как признаки связаны друг с другом</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>14</span></div>
+</section>
+
+<!-- 15. Связи признаков -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 6 · Связи признаков</div>
+  <h2>Чёткость и зернистость почти повторяют размер лица</h2>
+  <div class="row">
+    <div class="fig" style="flex:0 0 470px;"><img src="img/corr_big.jpg" style="max-height:470px;">
+      <div class="cap">Корреляция Спирмена в Train: +1 = растут вместе, −1 = в разные стороны, 0 = не связаны</div></div>
+    <div class="fig" style="flex:0 0 390px;"><img src="img/corr_1.jpg" style="max-height:440px;">
+      <div class="cap">Попарные графики пяти признаков: 1 500 real (зелёные) и 1 500 fake (оранжевые)</div></div>
+    <div class="col" style="flex:1; gap:10px; justify-content:center;">
+      <ul class="points">
+        <li>Зернистость и чёткость связаны с размером лица (0,91 и 0,81)</li>
+        <li>Светлота кожи ITA повторяет светлоту лица (0,85): она меряет свет, а не цвет кожи</li>
+        <li>Чем больше лиц на фото, тем они мельче (−0,50)</li>
+        <li class="warn">При одинаковом размере у подделок зернистость выше</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">Шаг 7: какие условия съёмки есть в данных и различаются ли они у real и fake</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>15</span></div>
+</section>
+
+<!-- 16. Шаг 7.1: размер -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 7 · Лицо и фон</div>
+  <h2>Подменённые лица крупнее только в среднем, на одном фото разницы нет</h2>
+  <div class="row" style="flex-direction:column; gap:12px;">
+    <div class="fig" style="flex:0 0 auto;"><img src="img/size_dist.jpg" style="max-height:250px;">
+      <div class="cap">Доля лиц каждого размера по частям и классам: в Train лица мелкие, в Val и Test-Dev крупные</div></div>
+    <div class="grid3">
+      <div class="box"><div class="t">Что есть в данных</div><p>Лицо занимает от 0,01% до 50% кадра. Половина лиц Train меньше 0,8% кадра, в Val и Test-Dev 2,8–4,9%</p></div>
+      <div class="box"><div class="t">В среднем</div><p>В Train подменённые лица крупнее настоящих (медиана 85 и 73 px)</p></div>
+      <div class="box"><div class="t">На одном фото</div><p>Разницы нет: подменённое лицо даже чуть меньше соседа (из-за тесной рамки, слайд 10)</p></div>
+    </div>
+    <p class="small"><b>Вывод.</b> Различие в размере объясняется тем, с каких фото брали лица для подмены (слайд 5), а не самой подменой. Такое переворачивание вывода внутри групп называют <b>парадоксом Симпсона</b>. <b>Решение:</b> выравнивать размер лица и число лиц на фото между классами при обучении.</p>
+  </div>
+  <div class="next">Как повёрнуты головы</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>16</span></div>
+</section>
+
+<!-- 17. Шаг 7.2: поза -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 7 · Поворот головы</div>
+  <h2>Две трети лиц в анфас, профилей около 1%</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:12px;">
+      <table class="t">
+        <tr><th>Группа (поворот влево-вправо)</th><th>Доля лиц</th></tr>
+        <tr><td><b>Анфас</b>: меньше 15°</td><td>60–75%</td></tr>
+        <tr><td><b>Полупрофиль</b>: 15–45°</td><td>23–36%</td></tr>
+        <tr><td><b>Профиль</b>: больше 45°</td><td>0,6–1,4%</td></tr>
+        <tr><td><b>Не измерено</b> (прибор не нашёл лицо)</td><td>0,5–3%</td></tr>
+      </table>
+      <ul class="points">
+        <li class="warn">В Val и Test-Dev профилей меньше 200 на класс: <b>проверить модель на профилях нельзя</b></li>
+        <li>Подменённые лица чаще в полупрофиль (36% против 23% в Train). На парах «до и после» поворот не меняется: для подмены чаще выбирали повёрнутые лица</li>
+      </ul>
+    </div>
+    <div class="fig" style="flex:0 0 470px;"><img src="img/pose_examples.jpg" style="max-height:470px;">
+      <div class="cap">Ряды: анфас, полупрофиль, профиль, не измерено. В ряду 3 real и 3 fake</div></div>
+  </div>
+  <div class="next">Освещение</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>17</span></div>
+</section>
+
+<!-- 18. Шаг 7.4: свет -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 7 · Освещение</div>
+  <h2>Свет любой: от тёмных до засвеченных лиц</h2>
+  <div class="row">
+    <div class="fig" style="flex:0 0 560px;"><img src="img/light_examples.jpg" style="max-height:470px;">
+      <div class="cap">Трети по светлоте лица: тёмные, средние, светлые. В ряду 3 real и 3 fake</div></div>
+    <div class="col" style="flex:1; gap:12px; justify-content:center;">
+      <ul class="points">
+        <li>Светлота лица от 16 до 81 из 100, середина 52</li>
+        <li>Сильный боковой свет у 17–18% лиц</li>
+        <li>Свет лица повторяет свет сцены вокруг</li>
+        <li>Подменённые лица чуть светлее (52,6 против 50,3). На парах «до и после» подмена лицо не осветляет: снова отбор лиц для подмены</li>
+        <li class="warn">Шкала светлоты кожи ITA почти полностью повторяет освещение (корреляция 0,84): для вопросов о цвете кожи нужна ручная разметка</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">Сведём все признаки вместе: какие из них сами по себе подсказывают метку</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>18</span></div>
+</section>
+
+<!-- 19. Шаг 7.5: какие признаки подсказывают метку -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 7 · Все признаки вместе</div>
+  <div class="row">
+    <div class="col" style="flex:0 0 430px; gap:12px; justify-content:center;">
+      <h2 style="margin-bottom:2px;">Сильнее всего метку подсказывают окружение и текстура</h2>
+      <div class="box accent"><p><b>Как читать:</b> число в клетке (AUC) показывает, насколько хорошо можно отличить настоящее лицо от подделки, глядя только на этот признак. <b>0,5</b>: никак, <b>1</b>: безошибочно. Больше 0,65: заметная подсказка</p></div>
+      <ul class="points">
+        <li class="warn"><b>Число лиц на фото</b> (0,70 в Train): групповое фото почти всегда значит настоящее лицо. Это шорткат, его убираем выравниванием</li>
+        <li><b>Зернистость и мелкая рябь</b> (0,60–0,71): на парах «до и после» подмена их меняет. Это похоже на след генератора</li>
+      </ul>
+    </div>
+    <div class="fig"><img src="img/radar_big.jpg" style="max-height:560px;"></div>
+  </div>
+  <div class="next">Шаг 8: что из этого следует для модели</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>19</span></div>
+</section>
+
+<!-- 20. Шаг 8: зачем модель -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Первая модель (baseline)</div>
+  <h2>Простая модель нужна как измерительный прибор и точка отсчёта</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:12px;">
+      <div class="box accent"><div class="t">Зачем</div><p>Узнать, насколько легко найти подделку и на что при этом смотрит модель. Её качество (baseline) станет точкой отсчёта для всех моделей проекта. Этого требует задание чекпойнта: простая модель, разбор её внутренних слоёв, качество, проверка аугментаций</p></div>
+      <div class="box"><div class="t">Как учили и проверяли</div><p>Учим на 10 000 настоящих и 10 000 подменённых лиц из Train, вырезанных по детектору, без проблемных лиц. Копии одного фото всегда в одной части. Проверяем на Val и Test-Dev</p></div>
+    </div>
+    <div class="col" style="flex:1; gap:12px;">
+      <div class="box"><div class="t">Как оцениваем</div>
+        <p><b>AUC</b> (от 0,5 до 1): насколько хорошо балл модели разделяет подделки и настоящие лица</p>
+        <p style="margin-top:8px;"><b>Поймано подделок из 100</b>, если разрешено ложно обвинить не больше 1 настоящего лица из 100. Главная оценка: в жизни подделок мало, ложная тревога дорогая</p></div>
+      <div class="box fake"><div class="t">Три модели, от простой к сложной</div><p>Спектр картинки и формула → готовая нейросеть ResNet-18 → та же сеть, дообученная на наших лицах</p></div>
+    </div>
+  </div>
+  <div class="next">Начнём с самой простой модели</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>20</span></div>
+</section>
+
+<!-- 21. Простая модель -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Простая модель</div>
+  <h2>Спектр картинки ловит лишь 3–4 подделки из 100</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:12px;">
+      <p><b>Почему так:</b> в шаге 7 у подделок была больше мелкая рябь. Проверяем, хватит ли только её.</p>
+      <p><b>Как:</b> раскладываем кроп на «слои» от крупных пятен до самой мелкой ряби (преобразование Фурье, похоже на эквалайзер в музыке) и получаем 64 числа. Логистическая регрессия складывает их с весами в балл от 0 до 1.</p>
+      <div class="grid2">
+        <div class="box"><div class="num">0,84</div><div class="lbl">AUC на Val (0,85 на Test-Dev)</div></div>
+        <div class="box fake"><div class="num">3–4</div><div class="lbl">подделки из 100 при 1% ложных тревог</div></div>
+      </div>
+      <p class="small"><b>Вывод:</b> след генератора в ряби есть, но слабый: у многих настоящих фото ряби тоже много (шум камеры)</p>
+    </div>
+    <div class="fig" style="flex:1.15;"><img src="img/fft.jpg">
+      <div class="cap">Средний спектр лица: слева крупные пятна, справа мелкая рябь. У подделок (оранжевые) самой мелкой ряби больше</div></div>
+  </div>
+  <div class="next">Нужна модель, которая видит не только сколько ряби, но и где она на лице</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>21</span></div>
+</section>
+
+<!-- 22. ResNet: почему и как видит -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Нейросеть</div>
+  <h2>Почему ResNet-18 и на каком этапе она видит подделку</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:10px;">
+      <table class="t">
+        <tr><th>Кандидат</th><th>Почему выбран или нет</th></tr>
+        <tr><td><b>ResNet-18</b> (11 млн параметров)</td><td>выбрана: простая, стандартная, обучена на ImageNet, 4 чётких этапа обработки</td></tr>
+        <tr><td>ResNet-50, Xception</td><td>вдвое больше; подделки датасета отбирали так, чтобы Xception их не распознал</td></tr>
+        <tr><td>EfficientNet-B0</td><td>сложнее устроена, этапы труднее разбирать</td></tr>
+        <tr><td>CLIP, ViT</td><td>сложнее и тяжелее, следующий шаг проекта</td></tr>
+      </table>
+      <div class="box accent"><p>Сеть обрабатывает лицо в 4 этапа: от краёв и зерна к целым частям лица. Простая формула поверх каждого этапа лучше всего находит подделку на <b>3-м этапе</b> (AUC 0,93): подделку выдаёт <b>текстура кожи и мелкие черты</b></p></div>
+    </div>
+    <div class="fig" style="flex:1.05;"><img src="img/fmaps.jpg" style="max-height:470px;">
+      <div class="cap">Сверху: сетка каждого этапа поверх лица. Ниже: что «видит» этап, светлое = здесь найден признак</div></div>
+  </div>
+  <div class="next">Дообучим сеть на наших лицах</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>22</span></div>
+</section>
+
+<!-- 23. Дообученная сеть -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Качество baseline</div>
+  <h2>Дообученная ResNet-18 ловит 90–96 подделок из 100</h2>
+  <div class="ladder">
+    <div class="step"><div class="name">Спектр + формула</div><div class="desc">64 числа о мелкой ряби, логистическая регрессия</div>
+      <div class="auc">AUC <b>0,84</b></div><div class="meter"><div style="width:4%"></div></div><div>ловит <b>3–4</b> из 100</div></div>
+    <div class="step"><div class="name">ResNet-18 без дообучения</div><div class="desc">готовая сеть, формула поверх 3-го этапа</div>
+      <div class="auc">AUC <b>0,93</b></div><div class="meter"><div style="width:36%"></div></div><div>ловит <b>34–39</b> из 100</div></div>
+    <div class="step best"><div class="name">ResNet-18 дообученная</div><div class="desc">дообучили последний этап на 17 тыс. лиц, 6 проходов</div>
+      <div class="auc">AUC <b>0,995</b></div><div class="meter"><div style="width:93%"></div></div><div>ловит <b>90–96</b> из 100</div></div>
+  </div>
+  <div class="row" style="margin-top:16px; flex:0 0 auto;">
+    <div class="box fake" style="flex:1;"><p><b>Что это значит.</b> Внутри OpenForensics подделку найти легко: все подделки сделаны одним генератором, и сеть выучила его особенности. Это совпадает со статьями (около 98–99%). Дальше эту модель нужно проверить на подделках других генераторов</p></div>
+  </div>
+  <div class="next">На каких лицах модель ошибается чаще</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>23</span></div>
+</section>
+
+<!-- 24. Где ошибается -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Где модель ошибается</div>
+  <h2>Крупные и тёмные лица труднее</h2>
+  <div class="row" style="flex-direction:column; gap:12px;">
+    <div class="fig"><img src="img/bins_chart.jpg" style="max-height:300px;">
+      <div class="cap">Сколько подделок из 100 ловит дообученная сеть при 1% ложных тревог, по группам лиц</div></div>
+    <div class="grid3">
+      <div class="box"><div class="num" style="font-size:34px;">98–99 → 83</div><div class="lbl">лица 64–128 px против лиц от 256 px: неожиданно, крупные труднее</div></div>
+      <div class="box"><div class="num" style="font-size:34px;">74 из 100</div><div class="lbl">на тёмных лицах в Val (на средних 91–93): в тени следы подделки не видны</div></div>
+      <div class="box fake"><div class="num" style="font-size:34px;">профили</div><div class="lbl">меньше 200 на класс: сервис должен отвечать «недостаточно данных»</div></div>
+    </div>
+  </div>
+  <div class="next">Не учится ли модель на побочных признаках</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>24</span></div>
+</section>
+
+<!-- 25. Проверка: кадрирование -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Проверка на shortcut learning: кадрирование</div>
+  <h2>Модель, обученная по рамке разметки, учится на кадрировании</h2>
+  <div class="row" style="flex-direction:column; gap:12px;">
+    <p>Вспомним слайд 10: у подменённого лица рамка разметки теснее. Обучили две одинаковые сети: на кропах по рамке разметки и на кропах по детектору лиц.</p>
+    <div class="fig" style="flex:0 0 auto;"><img src="img/crops_det_ann.jpg" style="max-height:230px;">
+      <div class="cap">Одно лицо в двух копиях: сверху кроп по детектору, снизу по разметке (подделка приближена)</div></div>
+    <div class="grid3">
+      <div class="box"><p>Сеть по <b>детектору</b> одинаково хороша на обоих видах кропа (AUC 0,995)</p></div>
+      <div class="box fake"><p>Сеть по <b>разметке</b> на кропах по детектору теряет качество: AUC с 0,998 до 0,983</p></div>
+      <div class="box fake"><p>Одно число «насколько крупно лицо в кропе по разметке», без пикселей подделки, отличает классы с AUC <b>0,82–0,85</b></p></div>
+    </div>
+  </div>
+  <div class="next">Решение подтверждено: кропы только по детектору. Куда смотрит модель?</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>25</span></div>
+</section>
+
+<!-- 26. Grad-CAM и UMAP -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Проверка на shortcut learning: куда смотрит модель</div>
+  <h2>Дообученная ResNet-18 смотрит на лицо, а не на фон</h2>
+  <div class="row">
+    <div class="col" style="flex:1; gap:8px;">
+      <img src="img/gradcam.jpg">
+      <div class="cap">Grad-CAM: тепловая карта поверх кропа, красное = это место сильнее всего повлияло на ответ модели</div>
+      <ul class="points" style="margin-top:8px;">
+        <li class="ok"><b>Grad-CAM:</b> около 2/3 «тепла» лежит на самом лице, хотя лицо занимает треть кропа. Фон и соседи на ответ почти не влияют</li>
+        <li class="ok"><b>UMAP</b> (карта, где похожие для модели лица стоят рядом): после дообучения лица разделились на два облака по метке, у 97% лиц ближайшие соседи с той же меткой. Размер лица и число людей на фото перемешаны</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0 0 245px; justify-content:center;">
+      <img src="img/umap_label.jpg" style="max-height:520px;">
+      <div class="cap">UMAP: сверху сеть без дообучения, снизу дообученная</div>
+    </div>
+  </div>
+  <div class="next">Последний вопрос: справится ли модель со сжатыми фото</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>26</span></div>
+</section>
+
+<!-- 27. Аугментации -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Шаг 8 · Аугментации</div>
+  <h2>Без аугментаций сжатие отнимает треть пойманных подделок</h2>
+  <div class="row">
+    <div class="col" style="flex:1.25; gap:8px;">
+      <img src="img/aug_examples.jpg">
+      <div class="cap">Аугментации: случайные искажения картинок при обучении (на одном лице)</div>
+      <img src="img/aug_chart.jpg" style="max-height:300px; align-self:center; margin-top:6px;">
+    </div>
+    <div class="col" style="flex:1; gap:10px; justify-content:center;">
+      <p><b>Зачем.</b> В датасете все фото почти без сжатия (JPEG 100), а в жизни их сжимают мессенджеры и соцсети. Аугментации готовят модель к таким фото.</p>
       <ul class="points">
         <li class="ok"><b>Подходят:</b> отражение, сжатие JPEG, случайный масштаб кадра, лёгкое размытие</li>
         <li><b>Не помогло:</b> сильное изменение цвета</li>
         <li class="warn"><b>Не подходит:</b> смешивание двух фото (Mixup, CutMix): метка теряет смысл</li>
       </ul>
+      <div class="box real"><p>С аугментациями на сжатых фото ловим <b>85</b> подделок из 100 вместо <b>63</b>, на обычных без потерь</p></div>
     </div>
   </div>
-  <div class="footer"><span>EDA OpenForensics</span><span>11</span></div>
+  <div class="next">Итоги</div>
+  <div class="footer"><span>EDA OpenForensics</span><span>27</span></div>
 </section>
 
-<!-- 12. Итог -->
+<!-- 28. Итог -->
 <section class="slide">
   <div class="bar"></div>
   <div class="kicker">Итог</div>
-  <h2>Что мы узнали и что дальше</h2>
-  <div class="takeaways">
-    <div class="take"><div class="t">Данные надёжны, но с ловушками</div>копии фото внутри частей, тесная рамка у подделок, «толпа = real»</div>
-    <div class="take"><div class="t">Правила обучения</div>лица по детектору, деление по исходному фото, выравнивание размера и числа лиц</div>
-    <div class="take"><div class="t">Baseline записан</div>простая модель AUC 0,84; ResNet-18 AUC 0,995, ловит 90–96 подделок из 100</div>
-    <div class="take"><div class="t">Модель честная, но хрупкая</div>смотрит на лицо; слабее на крупных, тёмных и сжатых фото, аугментации это чинят</div>
+  <h2>Что мы узнали и как это используем</h2>
+  <div class="grid2" style="gap:14px;">
+    <div class="box"><div class="t">Данные</div><p>Фото без повторов между частями, формат одинаковый. Почти каждое фото в двух копиях: 16,7 тыс. пар «до и после»</p></div>
+    <div class="box fake"><div class="t">Ловушки и решения</div><p>Тесная рамка у подделок → кропы по детектору. «Групповое фото = real» → выравнивание. Копии фото → деление по исходному фото</p></div>
+    <div class="box"><div class="t">Различия real и fake</div><p>Размер, поворот, свет различаются из-за отбора лиц для подмены. Зернистость и рябь похожи на след генератора</p></div>
+    <div class="box accent"><div class="t">Baseline</div><p>Спектр + формула: AUC 0,84. Дообученная ResNet-18: AUC 0,995, ловит 90–96 подделок из 100, смотрит на лицо</p></div>
+    <div class="box"><div class="t">Слабые места</div><p>Крупные и тёмные лица, сжатые фото (аугментации исправляют). Профили проверить нельзя</p></div>
+    <div class="box fake"><div class="t">Главное ограничение и следующий шаг</div><p>Все подделки от одного генератора 2021 года. Следующий шаг: проверить модель на подделках других генераторов (140k, DF40)</p></div>
   </div>
-  <div class="callout fake" style="margin-top:22px; font-size:21px;"><b>Главное ограничение:</b> все подделки сделаны одним генератором 2021 года. Следующий шаг: проверить модель на подделках других генераторов (140k, DF40).</div>
-  <div class="footer"><span>EDA OpenForensics</span><span>12</span></div>
+  <div class="footer"><span>EDA OpenForensics</span><span>28</span></div>
 </section>
 
 </body>
