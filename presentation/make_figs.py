@@ -176,3 +176,37 @@ for sp in ax.spines.values():
 ax.tick_params(length=0)
 plt.tight_layout(); fig.savefig(OUT / "corr_big.jpg", facecolor="white"); plt.close(fig)
 print("corr готово")
+
+
+def grouped_bars(ax, cats, series, fmt="{:.0f}", ylabel=""):
+    # сгруппированные столбики real / fake с подписями значений
+    x = np.arange(len(cats)); w = 0.38
+    for k, (name, vals, color) in enumerate(series):
+        bars = ax.bar(x + (k - 0.5) * (w + 0.02), vals, w, color=color, label=name, zorder=3)
+        for bx, v in zip(bars, vals):
+            ax.text(bx.get_x() + bx.get_width() / 2, v * 1.02, fmt.format(v).replace(".", ","), ha="center", va="bottom", fontsize=13, fontweight="bold")
+    ax.set_xticks(x, cats, fontsize=13); ax.set_ylabel(ylabel, fontsize=12)
+    ax.grid(axis="y", color="#e6e8ec", zorder=0); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
+    for sp in ["top", "right", "left"]:
+        ax.spines[sp].set_visible(False)
+    ax.legend(frameon=False, fontsize=12, loc="upper left")
+
+
+# 8. Медианный размер лица по частям датасета
+med = df.groupby(["split", "label"])["face_side_px"].median().unstack().loc[parts]
+fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=180)
+grouped_bars(ax, parts, [("настоящие (real)", med["real"].values, REAL), ("подменённые (fake)", med["fake"].values, FAKE)],
+             ylabel="медианный размер лица, px")
+ax.set_ylim(0, 225)
+plt.tight_layout(); fig.savefig(OUT / "size_medians.jpg", facecolor="white"); plt.close(fig)
+
+# 9. Зернистость при одинаковом размере лица (Train)
+tr = df[(df["split"] == "Train") & (df["face_side_px"] >= 32)].copy()
+tr["sb"] = pd.cut(tr["face_side_px"], [32, 64, 128, 256, 1e9], labels=["32–64", "64–128", "128–256", "≥ 256"], right=False)
+nz = tr.groupby(["sb", "label"], observed=True)["noise_est"].median().unstack()
+fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=180)
+grouped_bars(ax, list(nz.index.astype(str)), [("настоящие (real)", nz["real"].values, REAL), ("подменённые (fake)", nz["fake"].values, FAKE)],
+             fmt="{:.2f}", ylabel="медианная зернистость (шум)")
+ax.set_xlabel("размер лица, px", fontsize=12); ax.set_ylim(0, 2.3)
+plt.tight_layout(); fig.savefig(OUT / "noise_by_size.jpg", facecolor="white"); plt.close(fig)
+print("size/noise готово")
