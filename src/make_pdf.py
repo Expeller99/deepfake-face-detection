@@ -6,7 +6,7 @@ from pathlib import Path
 import nbformat
 from nbconvert import HTMLExporter
 
-ROOT = Path("/Users/andrew/Desktop/hse_deepfake_eda")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "pdf"
 TMP = Path(tempfile.mkdtemp())
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

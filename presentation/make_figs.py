@@ -23,7 +23,11 @@ plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 13, "axes.edg
                      "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK})
 
 df = pd.read_parquet(RESULTS / "attributes.parquet")
-path_of = pd.read_parquet(CACHE / "frames_step3.parquet").set_index(["split", "image_id"])["path"]
+# путь к кадру собираем от текущего расположения проекта (в кэше старые абсолютные пути)
+from of_data import IMAGES  # noqa: E402
+_fr = pd.read_parquet(CACHE / "frames_step3.parquet")
+path_of = pd.Series([str(IMAGES / s_ / Path(fn).name) for s_, fn in zip(_fr["split"], _fr["file_name"])],
+                    index=pd.MultiIndex.from_frame(_fr[["split", "image_id"]]))
 
 
 def save_rgb(img, name, quality=92):
