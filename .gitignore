@@ -16,3 +16,14 @@ results/cache/
 models/torch/
 # Оценки моделей по лицам (12 МБ, пересчитываются src/of_baseline.py)
 results/baseline/scores_*.parquet
+# Личные файлы и черновики: не для репозитория
+ПОЯСНЕНИЯ*
+pdf/ПОЯСНЕНИЯ*
+/*.pdf
+.virtual_documents/
+results/logs/
+notebooks/Untitled*.ipynb
+# Эксперименты и веса моделей (чекпойнты 4-7)
+mlruns/
+models/registry/**/*.pt
+models/registry/**/*.joblib
