@@ -107,8 +107,11 @@ flowchart LR
 
 ## Что уже сделано
 
-**Чекпойнт 2, EDA OpenForensics:** [notebooks/EDA.ipynb](notebooks/EDA.ipynb)
-(версия без кода: [pdf/EDA.pdf](pdf/EDA.pdf)), практическая применимость:
+Вся работа ведётся в одном ноутбуке: [notebooks/deepfake_detection.ipynb](notebooks/deepfake_detection.ipynb).
+Он растёт по частям, по одной на чекпойнт, и запускается целиком сверху вниз.
+
+**Чекпойнт 2, EDA OpenForensics:** часть 1 этого ноутбука
+(версия без кода: [pdf/deepfake_detection.pdf](pdf/deepfake_detection.pdf); состояние на момент сдачи: тег `cp2-eda`), практическая применимость:
 [docs/practical_applicability.pdf](docs/practical_applicability.pdf).
 
 | Что узнали | Что из этого следует |
@@ -175,7 +178,7 @@ gantt
 ├── checkpoints/         # по папке на чекпойнт: требования, что сдано, ссылки
 ├── docs/                # план, обоснование моделей и данных, список чтения, архитектура сервиса
 │   └── research/        # разбор 66 статей, классификация дипфейков, история методов, запуск моделей
-├── notebooks/           # EDA.ipynb (чекпойнт 2) и сборщик ноутбука
+├── notebooks/           # единый ноутбук проекта deepfake_detection.ipynb и его сборщик
 ├── src/                 # код: чтение данных, кропы, признаки, модели, метрики
 ├── results/             # таблицы метрик и небольшие результаты
 ├── models/              # детектор лиц YuNet, модель точек лица MediaPipe

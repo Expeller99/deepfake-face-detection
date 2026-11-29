@@ -8,8 +8,8 @@
 
 | Файл | Что это |
 | --- | --- |
-| [notebooks/EDA.ipynb](../../notebooks/EDA.ipynb) | ноутбук с сохранёнными выходами: разделы 1–8, итог, приложение |
-| [pdf/EDA.pdf](../../pdf/EDA.pdf) | тот же ноутбук без кода, удобно читать с телефона |
+| [notebooks/deepfake_detection.ipynb](../../notebooks/deepfake_detection.ipynb), часть 1 | единый ноутбук проекта с сохранёнными выходами (на момент сдачи назывался `EDA.ipynb`, это состояние хранит тег `cp2-eda`): разделы 1–8, итог, приложение |
+| [pdf/deepfake_detection.pdf](../../pdf/deepfake_detection.pdf) | тот же ноутбук без кода, удобно читать с телефона |
 | [docs/practical_applicability.pdf](../../docs/practical_applicability.pdf) | практическая применимость, 1 страница |
 | [results/baseline/baseline_metrics.csv](../../results/baseline/baseline_metrics.csv) | записанное качество baseline |
 | [СХЕМА_АНАЛИЗА.md](../../СХЕМА_АНАЛИЗА.md) | карта анализа: вопрос, результат, куда он идёт |
@@ -26,7 +26,7 @@
 | Аугментации: какие подходят | 8.9 | закрыто |
 | Выводы и как их используем | раздел «Итог» | закрыто |
 | Практическая применимость, PDF около 1 страницы | `docs/practical_applicability.pdf` | закрыто |
-| `EDA.ipynb` на GitHub | `notebooks/EDA.ipynb` | закрыто |
+| `EDA.ipynb` на GitHub | часть 1 ноутбука `notebooks/deepfake_detection.ipynb`; под исходным именем по тегу `cp2-eda` | закрыто |
 
 Дополнительно из требований ML-трека: описательная статистика (1.5, 6), пропуски и их причина
 (6.1), ошибочные значения и выбросы (6.2), корреляции и pairplot (6.4), связь признаков с

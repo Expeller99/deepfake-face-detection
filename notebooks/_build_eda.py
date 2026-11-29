@@ -1,6 +1,7 @@
-# Сборщик единого ноутбука EDA.ipynb из текстовых ячеек (_cells_*.py).
+# Сборщик единого ноутбука проекта deepfake_detection.ipynb из текстовых ячеек (_cells_*.py).
+# Ноутбук один на весь проект: новые части (чекпойнты 3-7) добавляются файлами _cells_part2_*.py и т. д.
 # Запуск: .venv/bin/python notebooks/_build_eda.py
-#         .venv/bin/python -m jupyter nbconvert --to notebook --execute notebooks/EDA.ipynb --inplace --ExecutePreprocessor.kernel_name=hse_deepfake_eda --ExecutePreprocessor.timeout=3600
+#         .venv/bin/python -m jupyter nbconvert --to notebook --execute notebooks/deepfake_detection.ipynb --inplace --ExecutePreprocessor.kernel_name=hse_deepfake_eda --ExecutePreprocessor.timeout=3600
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from _cells_summary import CELLS as SUMMARY  # noqa: E402
 from _cells_appendix import CELLS as APPENDIX  # noqa: E402
 
 
-def build(out_name="EDA.ipynb"):
+def build(out_name="deepfake_detection.ipynb"):
     nb = nbf.v4.new_notebook()
     nb.metadata["kernelspec"] = {"name": "hse_deepfake_eda", "display_name": "HSE Deepfake EDA", "language": "python"}
     nb.metadata["language_info"] = {"name": "python"}

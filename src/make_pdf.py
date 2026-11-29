@@ -48,7 +48,7 @@ def export(nb, name):
     print(pdf, round(pdf.stat().st_size / 1e6, 1), "MB")
 
 # 1) Ноутбук: перед каждой ячейкой кода пометка, служебные потоки stderr убираем
-for nb_name in ["EDA"]:
+for nb_name in ["deepfake_detection"]:
     nb_path = ROOT / "notebooks" / f"{nb_name}.ipynb"
     if not nb_path.exists():
         continue
