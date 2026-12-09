@@ -54,7 +54,9 @@
 #
 #    Без delta_from: чем темнее клетка, тем больше число. С delta_from="имя строки": цвет показывает
 #    разницу с этой строкой (синее = лучше, красное = хуже, серое = так же), под числом написана разница.
-#    Если метрика «меньше = лучше» (EER), добавить higher_is_better=False.
+#    Если метрика «меньше = лучше» (ложные тревоги, пропуски, EER), добавить higher_is_better=False:
+#    без delta_from шкала станет красной (тёмно-красное = много = плохо), с delta_from поменяются
+#    местами синее и красное. Свою шкалу можно задать через cmap=.
 #    Порядок строк и столбцов берётся из таблицы: расставить через .reindex() до вызова.
 #
 # 4) Матрица ошибок: число лиц и доля в каждой клетке.
@@ -119,6 +121,9 @@ KNOWN_COLOR = {**PLOT_COLOR, **SPLIT_COLOR}
 # Теплокарта «чем темнее, тем больше»: один синий тон.
 SEQUENTIAL = LinearSegmentedColormap.from_list(
     "dfake_blue", ["#e3effd", "#b6d5f8", "#84b9f3", "#519ced", "#2370cd", "#0f4a96", "#0e3d7e"])
+# То же для чисел, где больше = хуже (ложные тревоги, пропуски, EER): один красный тон.
+SEQUENTIAL_BAD = LinearSegmentedColormap.from_list(
+    "dfake_red", ["#fdecea", "#f8c9c5", "#f1a09a", "#e5736d", "#d9453f", "#b22d28", "#8a1f1b"])
 # Теплокарта разницы: красное = хуже, серое = так же, синее = лучше.
 DIVERGING = LinearSegmentedColormap.from_list("dfake_delta", ["#d9453f", "#efefef", "#2a78d6"])
 EMPTY_CELL = "#f3f3f3"
@@ -409,7 +414,7 @@ def learning_curve(df, x, value, series=None, title=None, xlabel=None, ylabel=No
 
 # ------------------------------------------------------------------ 3. таблица-теплокарта
 def heatmap(table, std=None, delta_from=None, higher_is_better=True, title=None, xlabel=None, ylabel=None,
-            digits=2, vmin=None, vmax=None, note=None, ax=None, figsize=None):
+            digits=2, vmin=None, vmax=None, cmap=None, note=None, ax=None, figsize=None):
     """Таблица с числами в клетках; цвет = величина или разница со строкой delta_from."""
     vals = table.to_numpy(float)
     n_rows, n_cols = vals.shape
@@ -424,8 +429,11 @@ def heatmap(table, std=None, delta_from=None, higher_is_better=True, title=None,
         delta = None
         lo = np.nanmin(vals) if vmin is None else vmin
         hi = np.nanmax(vals) if vmax is None else vmax
-        rgba = SEQUENTIAL(Normalize(lo, hi if hi > lo else lo + 1)(vals))
-        default_note = "чем темнее клетка, тем больше число" + ("; ± отклонение по запускам" if sd is not None else "")
+        if cmap is None:     # больше = лучше: синяя шкала; больше = хуже: красная
+            cmap = SEQUENTIAL if higher_is_better else SEQUENTIAL_BAD
+        rgba = plt.get_cmap(cmap)(Normalize(lo, hi if hi > lo else lo + 1)(vals))
+        default_note = ("чем темнее клетка, тем больше число" + ("" if higher_is_better else " (больше = хуже)")
+                        + ("; ± отклонение по запускам" if sd is not None else ""))
     rgba = np.array(rgba)
     rgba[~np.isfinite(vals)] = mpl.colors.to_rgba(EMPTY_CELL)
 
