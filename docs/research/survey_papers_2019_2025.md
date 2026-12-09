@@ -169,7 +169,7 @@
 | OpenForensics | Открыто: Zenodo | README github.com/ltnghia/openforensics |
 | Готовые обработанные копии наборов из DeepfakeBench (FF++, Celeb-DF, DFDC и др. в виде вырезанных лиц) | Открыто: прямые ссылки Google Drive и Baidu в README, без формы | README github.com/SCLBD/DeepfakeBench |
 | ForgeryNet | Не проверено (README ведёт на страницу проекта, её не открывал) | README github.com/yinanhe/forgerynet |
-| UADFV, DiffSwap, DF-Platter, CCv2, GenData, DiffusionForensics, VGGFace2, ProGAN (CNNDetection), GenImage, UniversalFakeDetect | Не проверено в этой сессии | страницы не открывал |
+| UADFV, DiffSwap, DF-Platter, CCv2, GenData, DiffusionForensics, VGGFace2, ProGAN (CNNDetection), GenImage, UniversalFakeDetect | Не проверено | страницы не открывал |
 
 ## Главные наблюдения
 
