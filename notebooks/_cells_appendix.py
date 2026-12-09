@@ -51,7 +51,9 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 3.4))
 long_side = frames[["width", "height"]].max(axis=1)
 for s in SPLITS:
     axes[0].hist(long_side[frames["split"] == s], bins=np.logspace(np.log10(300), np.log10(8000), 60), histtype="step", lw=2, density=True, color=SPLIT_COLOR[s], label=s)
-axes[0].set_xscale("log"); axes[0].set_xlabel("длинная сторона кадра, px (лог)"); axes[0].legend(); axes[0].set_title("Почти все кадры 1024 px")
+axes[0].set_xscale("log"); axes[0].set_xticks([300, 500, 1024, 2000, 4000, 8000], ["300", "500", "1024", "2000", "4000", "8000"])
+axes[0].xaxis.set_minor_formatter(mpl.ticker.NullFormatter())    # без подписей мелких делений, иначе они налезают
+axes[0].set_xlabel("длинная сторона кадра, px (лог)"); axes[0].legend(); axes[0].set_title("Почти все кадры 1024 px")
 short = frames[["width", "height"]].min(axis=1)
 axes[1].hist(short[long_side == 1024], bins=60, color="#2a78d6"); axes[1].set_xlabel("короткая сторона у кадров 1024 px")
 axes[1].set_title("Короткая сторона: 683 и 768 (пропорции 3:2 и 4:3)")
@@ -62,7 +64,8 @@ md(r"""
 **Итог A1.** Все 70 300 файлов читаются, размеры совпадают с JSON, все RGB. EXIF нет ни у одного файла,
 поворотов нет. Все кадры сохранены JPEG качества 100 со стандартными таблицами. 99,0–99,3% кадров
 уменьшены до 1024 px по длинной стороне. Значит, ни формат файла, ни размер кадра, ни метаданные не
-могут отличать real от fake. Побайтовых копий (MD5) нет, но это не исключает дублей по содержимому
+могут отличать real от fake. Обратная сторона: сжатых фото, как после мессенджера, в данных нет, поэтому
+устойчивость к сжатию проверяем отдельно (раздел 16). Побайтовых копий (MD5) нет, но это не исключает дублей по содержимому
 (шаг 2).
 """)
 
