@@ -48,7 +48,7 @@ def export(nb, name):
     print(pdf, round(pdf.stat().st_size / 1e6, 1), "MB")
 
 # 1) Ноутбук: перед каждой ячейкой кода пометка, служебные потоки stderr убираем
-for nb_name in ["deepfake_detection"]:
+for nb_name in ["deepfake_detection", "ML"]:
     nb_path = ROOT / "notebooks" / f"{nb_name}.ipynb"
     if not nb_path.exists():
         continue
@@ -63,8 +63,8 @@ for nb_name in ["deepfake_detection"]:
     nb.cells = cells
     export(nb, nb_name)
 
-# 2) Markdown-файлы (личные пояснения, схема анализа): каждый в одну ячейку
-for md_name in ["ПОЯСНЕНИЯ", "СХЕМА_АНАЛИЗА"]:
+# 2) Markdown-файлы (личные пояснения): в одну ячейку
+for md_name in ["ПОЯСНЕНИЯ"]:
     md_path = ROOT / f"{md_name}.md"
     if md_path.exists():
         nb2 = nbformat.v4.new_notebook()

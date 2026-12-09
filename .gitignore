@@ -16,6 +16,8 @@ results/cache/
 models/torch/
 # Оценки моделей по лицам (12 МБ, пересчитываются src/of_baseline.py)
 results/baseline/scores_*.parquet
+# Баллы базовой модели по каждому лицу, чекпойнт 3 (пересчитываются скриптами src/cp3_*.py)
+results/cp3/*.parquet
 # Личные файлы и черновики: не для репозитория
 ПОЯСНЕНИЯ*
 pdf/ПОЯСНЕНИЯ*
@@ -26,4 +28,6 @@ notebooks/Untitled*.ipynb
 # Эксперименты и веса моделей (чекпойнты 4-7)
 mlruns/
 models/registry/**/*.pt
+# Веса моделей чекпойнта 3 (по 45 МБ): в чекпойнте 4 решим, какие две нужны сервису
+models/*.pt
 models/registry/**/*.joblib
