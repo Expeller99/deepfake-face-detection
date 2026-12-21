@@ -1,0 +1,20 @@
+# В папке проекта лежат гигабайты датасета и личные файлы, поэтому запрещаю всё
+# и разрешаю только то, без чего сервис не запустится
+*
+!requirements-service.txt
+!alembic.ini
+!migrations/
+!service/
+!src/
+src/*
+!src/prep.py
+!src/pipeline.py
+!models/
+models/*
+!models/registry/
+!models/yunet.onnx
+!models/dfake_flip.pt
+!models/dfake_all.pt
+!models/dfake_thresholds.json
+**/__pycache__
+**/.DS_Store
