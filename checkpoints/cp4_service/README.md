@@ -1,7 +1,7 @@
 # Чекпойнт 4. Сервис на FastAPI
 
 **Срок:** 24 декабря 2026, 23:59 (по таблице курса; раньше стояло 20 декабря). **Статус:** код готов и проверен,
-Pull Request не открыт.
+[Pull Request](https://github.com/Expeller99/deepfake-face-detection/pull/1) открыт.
 
 | Что | Где |
 | --- | --- |
@@ -48,6 +48,6 @@ Pull Request не открыт.
 - [x] README: запуск, `/docs`, пример `curl`; пройдено в чистой копии
 - [x] Все маршруты пройдены вручную
 - [ ] Могу объяснить каждый файл
-- [ ] Pull Request открыт
+- [x] [Pull Request](https://github.com/Expeller99/deepfake-face-detection/pull/1) открыт
 - [ ] Ссылка отправлена за чекпойнт
 - [ ] Ссылка прикреплена в peer-reviewer.pro
