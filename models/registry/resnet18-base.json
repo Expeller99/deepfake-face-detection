@@ -1,0 +1,46 @@
+{
+  "name": "resnet18-base",
+  "version": "cp3-seed42",
+  "variant": "flip",
+  "is_default": false,
+  "description": "Базовая ResNet-18, из аугментаций только отражение. Оставлена для сравнения",
+  "trained_on": "OpenForensics Train, около 17 тыс. лиц, настоящих и подменённых поровну",
+  "quality": [
+    {
+      "eval_set": "OpenForensics Val",
+      "auc": 0.996,
+      "caught_fakes": 0.975,
+      "false_alarms": 0.031
+    },
+    {
+      "eval_set": "OpenForensics Test-Dev",
+      "auc": 0.998,
+      "caught_fakes": 0.981,
+      "false_alarms": 0.019
+    },
+    {
+      "eval_set": "OpenForensics Val, лицо сжато в JPEG 50",
+      "auc": 0.97,
+      "caught_fakes": 0.589,
+      "false_alarms": 0.003
+    },
+    {
+      "eval_set": "OpenForensics Val, добавлен шум",
+      "auc": 0.975,
+      "caught_fakes": 0.988,
+      "false_alarms": 0.319
+    },
+    {
+      "eval_set": "DeepFakeFace, подмена лица InsightFace (чужой набор)",
+      "auc": 0.446,
+      "caught_fakes": 0.033,
+      "false_alarms": 0.082
+    }
+  ],
+  "limitations": [
+    "На зернистых фото обвиняет зря примерно каждое третье настоящее лицо",
+    "После сильного сжатия пропускает около 40% подделок",
+    "На крупных лицах (сторона кропа от 256 px) ложных тревог около 5% против 1% на остальных",
+    "Подделки других генераторов не ловит: смотрите DeepFakeFace"
+  ]
+}

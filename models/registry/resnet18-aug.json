@@ -1,0 +1,44 @@
+{
+  "name": "resnet18-aug",
+  "version": "cp3-seed42",
+  "variant": "all",
+  "is_default": true,
+  "description": "ResNet-18, при обучении картинки портились: сжатие, размытие, шум, масштаб, цвет. Поэтому она устойчивее к фото из мессенджеров",
+  "trained_on": "OpenForensics Train, около 17 тыс. лиц, настоящих и подменённых поровну",
+  "quality": [
+    {
+      "eval_set": "OpenForensics Val",
+      "auc": 0.995,
+      "caught_fakes": 0.955,
+      "false_alarms": 0.02
+    },
+    {
+      "eval_set": "OpenForensics Test-Dev",
+      "auc": 0.997,
+      "caught_fakes": 0.961,
+      "false_alarms": 0.015
+    },
+    {
+      "eval_set": "OpenForensics Val, лицо сжато в JPEG 50",
+      "auc": 0.992,
+      "caught_fakes": 0.916,
+      "false_alarms": 0.021
+    },
+    {
+      "eval_set": "OpenForensics Val, добавлен шум",
+      "auc": 0.991,
+      "caught_fakes": 0.923,
+      "false_alarms": 0.021
+    },
+    {
+      "eval_set": "DeepFakeFace, подмена лица InsightFace (чужой набор)",
+      "auc": 0.537,
+      "caught_fakes": 0.033,
+      "false_alarms": 0.038
+    }
+  ],
+  "limitations": [
+    "На крупных лицах (сторона кропа от 256 px) ложных тревог больше: около 3% против 1% на остальных",
+    "Подделки других генераторов почти не ловит: смотрите DeepFakeFace"
+  ]
+}

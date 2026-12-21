@@ -28,6 +28,12 @@ notebooks/Untitled*.ipynb
 # Эксперименты и веса моделей (чекпойнты 4-7)
 mlruns/
 models/registry/**/*.pt
-# Веса моделей чекпойнта 3 (по 45 МБ): в чекпойнте 4 решим, какие две нужны сервису
+# Веса моделей (по 45 МБ). В git лежат только две, которые нужны сервису
 models/*.pt
+!models/dfake_flip.pt
+!models/dfake_all.pt
+# Пароли и ключи: в git только шаблон .env.example
+.env
+.pytest_cache/
+.venv-service/
 models/registry/**/*.joblib

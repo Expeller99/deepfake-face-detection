@@ -1,0 +1,17 @@
+{
+  "flip": {
+    "run": "align_flip_100_42",
+    "threshold": 1.2095820903778076,
+    "n_calib_real": 5000
+  },
+  "all": {
+    "run": "align_all_100_42",
+    "threshold": 1.9780014753341675,
+    "n_calib_real": 5000
+  },
+  "big_all": {
+    "run": "align_all_100_42_big",
+    "threshold": 2.2788407802581787,
+    "n_calib_real": 5000
+  }
+}
