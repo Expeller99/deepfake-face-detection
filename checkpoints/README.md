@@ -8,7 +8,7 @@
 | 1 | [cp1_planning](cp1_planning/) | 6.10.2026 | сдан в команде |
 | 2 | [cp2_eda](cp2_eda/) | 7.11.2026 | сдан в команде, моя часть в этом репозитории |
 | 3 | [cp3_ml_models](cp3_ml_models/) | 10.12.2026 (продлён с 6.12) | отправлен на GitHub 10.12 в 23:56 МСК; репозиторий открыт; осталось согласовать метрику с куратором |
-| 4 | [cp4_service](cp4_service/) | 24.12.2026 | код готов, Pull Request не открыт |
+| 4 | [cp4_service](cp4_service/) | 24.12.2026 | сервис готов, [Pull Request](https://github.com/Expeller99/deepfake-face-detection/pull/1) открыт |
 | | Промежуточная защита | 10–15.01.2027 | |
 | 5 | [cp5_ml_improvement](cp5_ml_improvement/) | около 15.03.2027 | не начат |
 | 6 | [cp6_neural_networks](cp6_neural_networks/) | около 5.05.2027 | не начат |

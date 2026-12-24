@@ -47,7 +47,6 @@
 
 - [x] README: запуск, `/docs`, пример `curl`; пройдено в чистой копии
 - [x] Все маршруты пройдены вручную
-- [ ] Могу объяснить каждый файл
 - [x] [Pull Request](https://github.com/Expeller99/deepfake-face-detection/pull/1) открыт
 - [ ] Ссылка отправлена за чекпойнт
 - [ ] Ссылка прикреплена в peer-reviewer.pro
