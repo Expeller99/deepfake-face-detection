@@ -1,39 +1,40 @@
-# Данные не храним в git: десятки ГБ и лицензии запрещают распространение
+# Данные: десятки гигабайт, распространять их не позволяют лицензии
 data/
 *.zip
-# Окружение Python пересоздаётся командой из README
-.venv/
-__pycache__/
-.ipynb_checkpoints/
-# Личный файл: персональная почта и ссылки, выданные по соглашениям (передавать нельзя)
 DATASET_ACCESS.md
-# Тяжёлые промежуточные результаты (пересчитываются скриптами)
+
+# Окружения и служебные файлы
+.venv/
+.venv-service/
+.env
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.virtual_documents/
+.DS_Store
+.Rhistory
+
+# Промежуточные результаты: пересчитываются скриптами
+results/cache/
+results/logs/
 results/*.parquet
 results/**/*.npy
-.DS_Store
-results/cache/
-.Rhistory
-models/torch/
-# Оценки моделей по лицам (12 МБ, пересчитываются src/of_baseline.py)
 results/baseline/scores_*.parquet
-# Баллы базовой модели по каждому лицу, чекпойнт 3 (пересчитываются скриптами src/cp3_*.py)
 results/cp3/*.parquet
-# Личные файлы и черновики: не для репозитория
-ПОЯСНЕНИЯ*
-pdf/ПОЯСНЕНИЯ*
-/*.pdf
-.virtual_documents/
-results/logs/
-notebooks/Untitled*.ipynb
-# Эксперименты и веса моделей (чекпойнты 4-7)
 mlruns/
-models/registry/**/*.pt
-# Веса моделей (по 45 МБ). В git лежат только две, которые нужны сервису
+
+# Веса моделей: в репозитории только две модели сервиса
+models/torch/
 models/*.pt
 !models/dfake_flip.pt
 !models/dfake_all.pt
-# Пароли и ключи: в git только шаблон .env.example
-.env
-.pytest_cache/
-.venv-service/
+models/registry/**/*.pt
 models/registry/**/*.joblib
+
+# Черновики
+/*.pdf
+ПОЯСНЕНИЯ*
+pdf/ПОЯСНЕНИЯ*
+notebooks/Untitled*.ipynb
+notebooks/_*.py
+results/prelim/
