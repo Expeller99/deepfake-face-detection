@@ -1,0 +1,19 @@
+# В образ попадает только то, что нужно для работы сервиса. Датасет, .env и остальные файлы исключены
+*
+!requirements-service.txt
+!alembic.ini
+!migrations/
+!service/
+!src/
+src/*
+!src/prep.py
+!src/pipeline.py
+!models/
+models/*
+!models/registry/
+!models/yunet.onnx
+!models/dfake_flip.pt
+!models/dfake_all.pt
+!models/dfake_thresholds.json
+**/__pycache__
+**/.DS_Store

@@ -1,0 +1,6 @@
+# Всё, что нужно для запуска тестов без Docker
+-r requirements-service.txt
+torch==2.14.1
+torchvision==0.29.1
+pytest==9.2.0
+httpx2==2.18.1

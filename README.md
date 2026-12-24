@@ -23,7 +23,7 @@
 | 1. Планирование | [План проекта](docs/PLAN.md) | сдан в команде №35 |
 | 2. Анализ данных | [Ноутбук, часть 1](notebooks/deepfake_detection.ipynb) ([PDF](pdf/deepfake_detection.pdf)), [презентация](presentation/EDA_OpenForensics_presentation.pdf), [практическая применимость](docs/practical_applicability.pdf) | сдан в команде №35, здесь моя часть |
 | 3. Первые модели | **[ML.ipynb](notebooks/ML.ipynb)** ([PDF](pdf/ML.pdf)), [таблицы результатов](results/README.md) | отправлен 10.12.2026 |
-| 4. Сервис | **[Pull Request №1](https://github.com/Expeller99/deepfake-face-detection/pull/1)** | на проверке |
+| 4. Сервис | **[Pull Request №1](https://github.com/Expeller99/deepfake-face-detection/pull/1)**, [как запустить](#сервис), [устройство сервиса](docs/SERVICE.md) | на проверке |
 
 Дополнительно: [данные и модели, обоснование выбора](docs/DATA_AND_MODELS.md), [обзор литературы, 66 работ](docs/LITERATURE.md).
 
@@ -49,17 +49,93 @@
 
 Все таблицы и пояснения к ним: [results/README.md](results/README.md).
 
+## Сервис
+
+Сервис принимает фото, находит лица и для каждого возвращает одно из трёх состояний: обнаружены признаки подделки,
+признаки не обнаружены, недостаточно данных. Приложение на FastAPI и база PostgreSQL работают в Docker.
+Подробное описание: [docs/SERVICE.md](docs/SERVICE.md).
+
+### Запуск
+
+Нужен установленный и запущенный Docker.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Первая сборка занимает несколько минут: скачивается PyTorch. Когда в логах появится `Application startup complete`,
+документация API доступна по адресу http://localhost:8000/docs.
+
+### Пример запроса
+
+```bash
+curl -F "file=@photo.jpg" http://localhost:8000/forward
+```
+
+```json
+{
+  "id": 1,
+  "model": "resnet18-aug",
+  "threshold": 0.878,
+  "faces_found": 2,
+  "reason": null,
+  "faces": [
+    {"box": [215, 149, 146, 195], "state": "not_detected", "score": 0.676, "reason": null,
+     "warnings": ["generated_faces_not_covered", "large_face"]},
+    {"box": [426, 109, 143, 195], "state": "detected", "score": 0.9996, "reason": null,
+     "warnings": ["large_face"]}
+  ],
+  "time_ms": 39
+}
+```
+
+`score` это балл модели от 0 до 1, а не вероятность подделки. Решение принимается сравнением с порогом `threshold`.
+
+### Маршруты
+
+| Маршрут | Назначение | Токен |
+| --- | --- | :-: |
+| `GET /info` | назначение сервиса, модели, ограничения | |
+| `GET /health` | готовность базы и моделей | |
+| `POST /forward` | проверка фото | |
+| `GET /models` | модели, пороги, качество | |
+| `GET /history` | история проверок, фильтры `model` и `state`, страницы `limit` и `offset` | |
+| `POST /auth/token` | выдача JWT | |
+| `DELETE /history` | удаление истории | нужен |
+
+Удаление истории с токеном:
+
+```bash
+curl -d "username=admin&password=change-me-admin" http://localhost:8000/auth/token
+curl -X DELETE -H "Authorization: Bearer ТОКЕН" http://localhost:8000/history
+```
+
+### Тесты
+
+Docker для тестов не нужен:
+
+```bash
+python3 -m venv .venv-service && .venv-service/bin/python -m pip install -r requirements-dev.txt
+.venv-service/bin/python -m pytest
+```
+
+
 ## Структура репозитория
 
 ```
+├── service/        # сервис на FastAPI
+├── tests/          # тесты сервиса
+├── migrations/     # миграции базы данных (Alembic)
+├── Dockerfile, compose.yaml, .env.example
+├── models/         # веса моделей сервиса, их пороги и описания, детектор лиц
 ├── notebooks/      # ML.ipynb (чекпойнт 3) и deepfake_detection.ipynb (все части вместе)
 ├── results/        # таблицы с результатами, описание в results/README.md
 ├── src/            # код: подготовка данных, обучение, проверка моделей
-├── docs/           # план, данные и модели, обзор литературы
+├── docs/           # устройство сервиса, план, данные и модели, обзор литературы
 ├── pdf/            # ноутбуки в PDF, без кода
 ├── presentation/   # презентация анализа данных
-├── models/         # детектор лиц и модель точек лица
-└── requirements.txt
+└── requirements*.txt
 ```
 
 ## Как повторить опыты

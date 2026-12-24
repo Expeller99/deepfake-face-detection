@@ -23,9 +23,11 @@ results/baseline/scores_*.parquet
 results/cp3/*.parquet
 mlruns/
 
-# Веса моделей
+# Веса моделей: в репозитории только две модели сервиса
 models/torch/
 models/*.pt
+!models/dfake_flip.pt
+!models/dfake_all.pt
 models/registry/**/*.pt
 models/registry/**/*.joblib
 
